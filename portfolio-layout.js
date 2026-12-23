@@ -32,13 +32,13 @@ portfolio.forEach((group, i) =>
     id: 'film-' + i,
     type: 'film',
     title: () => tr(group.title, groupZh[group.title]),
-    subtitle: () => tr(group.items.length + ' selected films', group.items.length + ' 部精选作品'),
+    subtitle: () => tr(...group.summary),
     description: () =>
       tr(
-        'Selected production work. Play each film to see the complete composition.',
-        '精选制作案例。点击播放，查看每部作品的完整画面。',
+        'Selected production work with role & performance notes. Play each film to inspect pacing and visual delivery.',
+        '按场景整理的制作案例与职责标注。点击播放查看画面节奏与视觉交付。',
       ),
-    media: group.items.map((id) => ({ src: portfolioMediaUrl(id), video: true })),
+    media: group.items.map((id) => ({ id, src: portfolioMediaUrl(id), video: true })),
   }),
 );
 let cleanup = () => {};
@@ -57,10 +57,15 @@ const aliases = new Map([
   ['site-cases', 'websites'],
   ['archive', 'films'],
 ]);
+function parseHash() {
+  const raw = location.hash.slice(1);
+  const [path, query = ''] = raw.split('?');
+  return { path, params: new URLSearchParams(query) };
+}
 function chapter() {
-  const hash = location.hash.slice(1);
-  if (hash.startsWith('case/')) return hash.startsWith('case/film-') ? 'films' : 'websites';
-  return chapters.some(([id]) => id === hash) ? hash : aliases.get(hash) || 'profile';
+  const { path } = parseHash();
+  if (path.startsWith('case/')) return path.startsWith('case/film-') ? 'films' : 'websites';
+  return chapters.some(([id]) => id === path) ? path : aliases.get(path) || 'profile';
 }
 function mediaElement(m) {
   const el = document.createElement(m.video ? 'video' : 'img');
@@ -106,7 +111,7 @@ function startMedia() {
     });
   };
 }
-function renderFilmGallery(selected, gallery) {
+function renderFilmGallery(selected, gallery, pickId) {
   const formats = [
     ['wide', 'wide'],
     ['wide', 'wide', 'wide', 'wide'],
@@ -137,18 +142,44 @@ function renderFilmGallery(selected, gallery) {
     grid.className = 'film-grid film-grid--' + format;
     selected.media.forEach((m, i) => {
       if (formats[i] !== format) return;
+      const meta = filmMeta[m.id];
       const figure = document.createElement('figure');
       figure.className = 'film-item';
+      figure.dataset.mediaId = String(m.id);
+      if (meta?.featured) figure.classList.add('is-featured');
+      if (pickId && String(m.id) === pickId) figure.classList.add('is-picked');
       const video = mediaElement(m);
-      video.setAttribute('aria-label', selected.title() + ' ' + (i + 1));
+      const filmTitle = meta ? tr(...meta.title) : selected.title() + ' ' + (i + 1);
+      video.setAttribute('aria-label', filmTitle);
       const caption = document.createElement('figcaption');
-      caption.textContent = String(i + 1).padStart(2, '0');
+      caption.innerHTML = `<div class="film-meta-head"><span class="film-num">${String(i + 1).padStart(2, '0')}</span><strong class="film-title">${filmTitle}</strong>${meta?.featured ? `<em class="film-badge">${tr('FEATURED', '代表作')}</em>` : ''}</div>${meta ? `<div class="film-meta-sub"><span>${tr(...meta.role)}</span><span>${tr(...meta.note)}</span></div>` : ''}`;
       figure.append(video, caption);
       grid.append(figure);
     });
     section.append(grid);
     gallery.append(section);
   });
+}
+function renderFeaturedFilmsIndex() {
+  const picks = [];
+  entries
+    .filter((e) => e.type === 'film')
+    .forEach((entry) => {
+      entry.media.forEach((m) => {
+        const meta = filmMeta[m.id];
+        if (meta?.featured) picks.push({ entry, id: m.id, meta });
+      });
+    });
+  if (!picks.length) return null;
+  const block = document.createElement('section');
+  block.className = 'featured-films';
+  block.innerHTML = `<div class="featured-films-head"><span>${tr('FEATURED PICKS · START HERE', '精选代表作 · 先看这 8 支')}</span><p>${tr('Key pieces linking creative direction, production and measurable ad/social outcomes.', '覆盖品牌联名、主宣片、红人体系、跨境主图、信息流与 AI 投放的核心代表作。')}</p></div><div class="featured-films-grid">${picks
+    .map(
+      (p, idx) =>
+        `<a class="featured-film-card" href="#case/${p.entry.id}?pick=${p.id}"><div class="featured-film-top"><span>0${idx + 1}</span><small>${p.entry.title()}</small></div><strong>${tr(...p.meta.title)}</strong><div class="featured-film-role">${tr(...p.meta.role)}</div><div class="featured-film-note">${tr(...p.meta.note)}</div></a>`,
+    )
+    .join('')}</div>`;
+  return block;
 }
 function render() {
   if (lightbox.open) lightbox.close();
@@ -163,14 +194,16 @@ function render() {
         `<a href="#${id}" ${section === id ? 'aria-current="page"' : ''}><span>${tr(en, zh)}</span><small>0${i + 1}</small></a>`,
     )
     .join('');
-  const detailId = location.hash.startsWith('#case/') ? location.hash.slice(6) : null;
+  const { path: hashPath, params: hashParams } = parseHash();
+  const detailId = hashPath.startsWith('case/') ? hashPath.slice(5) : null;
+  const pickId = hashParams.get('pick');
   const selected = entries.find((e) => e.id === detailId);
   if (selected) {
     outlet.innerHTML = `<a class="back-work" href="#${section}">← ${tr('Back to work', '返回作品')}</a><div class="detail-heading"><h1></h1><p></p></div><div class="detail-media"></div>`;
     outlet.querySelector('h1').textContent = selected.title();
     outlet.querySelector('.detail-heading p').textContent = selected.description();
     const gallery = outlet.querySelector('.detail-media');
-    if (selected.type === 'film') renderFilmGallery(selected, gallery);
+    if (selected.type === 'film') renderFilmGallery(selected, gallery, pickId);
     else
       selected.media.forEach((m, i) => {
         const image = mediaElement(m);
@@ -181,6 +214,10 @@ function render() {
     const film = section === 'films';
     const filter = film ? 'film' : 'web';
     outlet.innerHTML = `<header class="collection-heading"><div><span>${film ? tr('03 / FILM & MOTION', '03 / 视频与动态影像') : tr('02 / DIGITAL EXPERIENCES', '02 / 网站设计')}</span><h1>${film ? tr('Film & motion', '视频作品') : tr('Website design', '网站案例')}</h1></div><p>${film ? tr('Brand stories, product films and social content.', '品牌叙事、产品影像与社媒内容。') : tr('Four visual worlds. Each with its own point of view.', '四种视觉世界，各自表达清晰的观点。')}</p></header><div class="collection-grid"></div>`;
+    if (film) {
+      const featuredBlock = renderFeaturedFilmsIndex();
+      if (featuredBlock) outlet.querySelector('.collection-grid').before(featuredBlock);
+    }
     entries
       .filter((e) => e.type === filter)
       .forEach((e) => {
@@ -225,7 +262,11 @@ function render() {
   }
   applyPresentation();
   startMedia();
+  const pickedNode = pickId && outlet.querySelector(`.film-item[data-media-id="${pickId}"]`);
   window.scrollTo({ top: 0, behavior: 'instant' });
+  if (pickedNode && pickedNode.getBoundingClientRect().top > window.innerHeight * 0.65) {
+    pickedNode.scrollIntoView({ behavior: 'instant', block: 'center' });
+  }
 }
 document.querySelector('.lang-switch').addEventListener('click', () => {
   // Keep the same case in view when switching languages in a long chapter.
