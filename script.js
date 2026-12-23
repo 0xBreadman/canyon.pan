@@ -2,7 +2,12 @@
 const localMedia = new URLSearchParams(location.search).get('localMedia') === '1';
 const releaseAssetBase = 'https://github.com/0xBreadman/canyon.pan/releases/download/media-v1';
 const mediaBase = localMedia ? './assets/portfolio-web' : releaseAssetBase;
-const portfolioMediaUrl = (id) => `${mediaBase}/media-${String(id).padStart(3, '0')}.mp4`;
+const sameOriginFilms = new Set([1, 3, 6, 20, 24, 27, 33, 38]);
+const portfolioMediaUrl = (id) => {
+  const file = `media-${String(id).padStart(3, '0')}.mp4`;
+  if (!localMedia && sameOriginFilms.has(id)) return `./assets/featured-films/${file}`;
+  return `${mediaBase}/${file}`;
+};
 const portfolio = [
   {
     title: 'Brand collaborations',
