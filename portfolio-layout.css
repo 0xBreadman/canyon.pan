@@ -137,3 +137,66 @@ html[lang="zh-CN"] .studio-sidebar nav small{font-family:Arial,Helvetica,sans-se
 @media(max-width:1100px){.film-grid--portrait{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.film-grid{gap:24px 12px}.film-grid--wide,.film-grid--square,.film-grid--classic{grid-template-columns:1fr}.film-grid--portrait{grid-template-columns:repeat(2,minmax(0,1fr))}.film-format + .film-format{margin-top:32px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Growth systems and full-resolution project evidence */
+.studio-content .hero-copy{line-height:1.55;max-width:46ch;text-wrap:balance}
+@media(min-width:601px){.hero-portrait img{transform:scale(1.18);transform-origin:50% 20%}}
+.contact-credential{font-size:13px;line-height:1.65;color:#c3c8ca;margin:30px 0 0}
+.contact-credential + .contact-location{margin-top:8px}
+.dashboard-title{color:var(--accent);font-size:14px;line-height:1.5;margin:0 0 10px}
+.studio-content .project-dashboard .project-result strong{font-size:25px}
+.project-dashboard-media{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px}
+.project-dashboard-media figure,.dashboard-note{margin:0}
+.project-dashboard-media img{display:block;width:100%;height:auto}
+.project-dashboard-media figcaption,.dashboard-note{font-size:12px;line-height:1.5;color:#acb5ba}
+.project-dashboard-media figcaption{margin-top:9px;display:flex;justify-content:space-between}
+.project-dashboard-media figcaption::after{content:'+';color:var(--accent);font-size:15px;line-height:1}
+.dashboard-note{grid-column:1/-1;font-size:11px;color:#99a1a5}
+.image-preview{display:block;padding:0;border:0;background:none;width:100%;cursor:zoom-in}
+.image-preview:focus-visible,.lightbox button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.image-preview:hover{outline:1px solid var(--accent)}
+.detail-media .image-preview{width:fit-content;max-width:100%;margin-inline:auto}
+.detail-media .image-preview img{display:block;width:auto;max-width:100%;height:auto}
+html:has(.lightbox[open]){overflow:hidden}
+.lightbox{padding:0;border:0;color:var(--text);background:transparent;width:96vw;max-width:none;height:96dvh;max-height:none;overflow:hidden}
+.lightbox[open]{display:flex;flex-direction:column}
+.lightbox::backdrop{background:rgba(10,14,17,.96)}
+.lightbox-bar{display:flex;align-items:center;gap:16px;padding:0 6px 10px;font-size:13px}
+#image-caption{margin-right:auto}
+.lightbox button{border:none;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:8px;white-space:nowrap}
+.lightbox .lightbox-close{font-size:30px;line-height:1;color:var(--accent)}
+.lightbox-stage{display:flex;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;cursor:zoom-out}
+.lightbox-stage img{display:block;flex:none;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;cursor:zoom-in}
+.lightbox-stage.full-size img{max-width:none;max-height:none;cursor:zoom-out}
+@media(max-width:760px){
+  .project-dashboard-media{grid-template-columns:1fr;row-gap:20px}
+  .lightbox-bar{gap:6px;font-size:12px}
+  .studio-content .project-dashboard .project-result strong{font-size:22px}
+}
+
+/* Keep the original display type clear in both writing systems. */
+.hero h1{line-height:.96;letter-spacing:-.075em}
+html[lang="zh-CN"] .hero h1{line-height:1.06;letter-spacing:-.05em}
+html[lang="zh-CN"] .hero h1 em{letter-spacing:-.055em}
+.hero-actions{align-items:center;flex-wrap:wrap}
+.hero-actions .button{line-height:1.4;border:1px solid transparent;white-space:nowrap}
+.hero-actions .button-outline{border-color:#596064}
+.hero-actions .button-outline:hover,.hero-actions .button-outline:focus-visible{border-color:var(--text)}
+.hero-actions .button-dark:hover{background:var(--text)}
+.studio-content .project-main h2,.project-metric span{text-wrap:balance}
+.studio-row[data-case="web-1"] .studio-strip img{transform:none}
+.studio-row[data-case="web-2"] .studio-strip img{transform:none}
+@media(max-width:600px){
+  html{scroll-padding-top:104px}
+  .hero h1{font-size:12.6vw;margin-bottom:24px}
+  html[lang="zh-CN"] .hero h1{font-size:16vw}
+  html[lang="zh-CN"] .hero-copy{max-width:14.5em;text-wrap:pretty}
+  .hero-actions{gap:12px;margin-top:26px}
+  .hero-actions .button{padding:13px 12px;font-size:11px;letter-spacing:.04em}
+  .hero-actions .contact-jump{font-size:12px}
+  .hero-portrait{width:100%;max-width:100%;aspect-ratio:1.25;margin-bottom:0}
+  .hero-portrait img{transform:scale(1.12);object-position:50% 16%}
+  .studio-sidebar nav,html[lang="zh-CN"] .studio-sidebar nav{justify-content:space-between;gap:10px}
+  .studio-sidebar nav a,html[lang="zh-CN"] .studio-sidebar nav a{height:38px;line-height:1.2}
+  .studio-sidebar{padding-block:4px}
+}
