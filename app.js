@@ -1,3 +1,4 @@
+import { toastie, doodles, chain, desk } from './doodles.js';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -14,10 +15,8 @@ const github = 'https://github.com/0xBreadman';
 const linkedin = 'https://www.linkedin.com/in/%E8%B0%95-%E6%BD%98-9457b4424/';
 const resume = './assets/resume/Canyon-Pan-CV.pdf';
 const portrait = './assets/profile/yu-pan-portrait.webp';
-const avatar = './assets/studio-thumbs/avatar.webp';
 const tr = (en, zh) => root.lang === 'en' ? en : zh;
 const asset = (file) => './assets/' + file;
-const thumb = (file) => asset('studio-thumbs/' + file.split('/').at(-1));
 
 const icons = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
@@ -30,11 +29,10 @@ const icons = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
-const mark = (className) => `<svg class="${className}" viewBox="0 0 52 42" fill="currentColor" aria-hidden="true"><path d="M1 3h17l13 36H17L1 3Zm34 0h16L35 39h-3l-5-14 8-22Z"/></svg>`;
 
 const bio = [
-  'Based in Guangzhou. I shape brand content, films and site visuals—and build quiet data & AI tools along the way.',
-  '常驻广州。平时做品牌内容、影像与独立站视觉，也顺手给自己和团队写点趁手的数据面板与效率工具。',
+  'Based in Guangzhou. I direct brand films, shape independent sites, and build small tools in code. Off the clock: chasing good light, tinkering with AI, and baking ideas.',
+  '常驻广州。平时做品牌影像、独立站视觉，也顺手用代码给自己写点趁手的小工具。工作之外：逛展、拍点光影、折腾 AI 和各种好玩的东西。',
 ];
 const links = [
   ['home', 'Home', '首页', '首页'],
@@ -47,21 +45,21 @@ const aliases = {
   'site-cases': 'works/websites', films: 'works/films', archive: 'works/films',
   contact: 'about/contact', experience: 'about/experience',
 };
-const artifacts = [
-  ['film', 'project-evidence/project-02-film-01.webp', '#works/films', ['Brand Film · 吾皇联名', '品牌联名与影片'], ['Film', '影像'], ['Turned an IP collab into a 10M-level campaign—plus 43 films in motion.', '把 IP 联名做成千万级传播事件，也是我做影像的起点。']],
-  ['influencer', 'dashboards/influencer-overview.webp', '#projects?focus=05', ['Influencer Radar', '红人情报看板'], ['Data tool', '数据工具'], ['Tracking 6,000+ creators & 4 US search sources in one live radar.', '把 6,000+ 达人和美区 4 源搜索趋势装进一套日常看板。']],
-  ['shopify', 'dashboards/shopify-overview.webp', '#projects?focus=06', ['Shopify Ops Radar', 'Shopify 经营预警台'], ['Data tool', '数据工具'], ['Connecting viral traffic to live SKU health, heatmaps & margin alerts.', '社媒打爆流量之后，帮站内守住库存、断码和毛利。']],
-  ['prompt', 'prompt-dock/live-panel.webp', '#projects?focus=07', ['Prompt Dock', 'Prompt Dock'], ['macOS app', 'macOS 应用'], ['A local-first macOS prompt launcher born from daily AI workflows.', '给自己写的本地优先 macOS 提示词面板，一个手势调出工作流。']],
-  ['site', 'site-cases/workspace-home-desktop.webp', '#works/websites', ['Site Worlds', '独立站视觉实验'], ['Web design', '网页设计'], ['Four distinct visual worlds across lingerie, jewelry, footwear & workspace.', '内衣、首饰、球鞋、桌搭——四种不同气质的独立站视觉世界。']],
-  ['portrait', 'profile/yu-pan-portrait.webp', '#about', ['About Canyon', '关于潘谕'], ['Personal', '个人'], ['6+ years across scripting, film sets, independent sites and tooling.', '6 年跨境内容与影像实践，从脚本片场到增长工具。']],
+const charms = [
+  ['bread', 'doodles/bread-charm.webp', '#about', ['About Canyon', '关于潘谕'], ['Personal', '个人'], ['6+ years across scripting, film sets, independent sites and tooling.', '6 年跨境内容与影像实践，从脚本片场到增长工具。'], ['Content director & maker', '内容策划与工具开发']],
+  ['film', 'project-evidence/project-02-film-02.webp', '#works/films', ['Brand Films', '品牌联名与影片'], ['Film', '影像'], ['Turned an IP collab into a 10M-level campaign—plus 43 films in motion.', '把 IP 联名做成千万级传播事件，也是我做影像的起点。'], ['Film direction & production', '影片策划与制作']],
+  ['influencer', 'dashboards/influencer-overview.webp', '#projects?focus=05', ['Influencer Radar', '红人情报看板'], ['Data tool', '数据工具'], ['Tracking 6,000+ creators & 4 US search sources in one live radar.', '把 6,000+ 达人和美区 4 源搜索趋势装进一套日常看板。'], ['Creator research & development', '红人研究与工具开发']],
+  ['shopify', 'dashboards/shopify-overview.webp', '#projects?focus=06', ['Shopify Ops Radar', 'Shopify 经营预警台'], ['Data tool', '数据工具'], ['Connecting viral traffic to live SKU health, heatmaps & margin alerts.', '社媒打爆流量之后，帮站内守住库存、断码和毛利。'], ['Inventory & margin analysis', '库存与毛利分析']],
+  ['prompt', 'prompt-dock/live-panel.webp', '#projects?focus=07', ['Prompt Dock', 'Prompt Dock'], ['macOS app', 'macOS 应用'], ['A local-first macOS prompt launcher born from daily AI workflows.', '给自己写的本地优先 macOS 提示词面板，一个手势调出工作流。'], ['Product design & development', '产品设计与开发']],
+  ['site', 'site-cases/workspace-home-desktop.webp', '#works/websites', ['Site Worlds', '独立站视觉实验'], ['Web design', '网页设计'], ['Four distinct visual worlds across lingerie, jewelry, footwear & workspace.', '内衣、首饰、球鞋、桌搭——四种不同气质的独立站视觉世界。'], ['Art direction & web design', '视觉策划与网页设计']],
 ];
 const prints = [
   ['site-cases/lingerie-home.webp', 'Lingerie homepage', '内衣独立站首页'],
-  ['project-evidence/project-02-film-02.webp', 'Campaign key visual', '联名主视觉'],
-  ['dashboards/influencer-viral.webp', 'Viral content analysis', '爆款内容分析'],
+  ['project-evidence/project-02-film-02.webp', 'Campaign key visual', '吾皇联名主视觉'],
+  ['dashboards/influencer-viral.webp', 'Viral content analysis', '红人爆款四象限'],
   ['site-cases/footwear-home.webp', 'Footwear homepage', '球鞋独立站首页'],
   ['dashboards/shopify-matrix.webp', 'Inventory heatmap', '规格库存热力图'],
-  ['project-evidence/project-02-proof-01.webp', 'On set', '片场制作'],
+  ['project-evidence/project-02-proof-01.webp', 'On set', '片场拍摄现场'],
   ['site-cases/jewelry-about.webp', 'Jewelry brand story', '首饰品牌故事'],
   ['prompt-dock/live-presets.webp', 'Prompt Dock presets', 'Prompt Dock 工作预设'],
   ['site-cases/workspace-configurator-desktop.webp', 'Workspace configurator', '桌搭产品配置器'],
@@ -76,15 +74,16 @@ let previousPath = '';
 const closeDialogs = () => [drawer, wechat, lightbox].forEach((dialog) => { if (dialog.open) dialog.close(); });
 const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
 
-function identity(compact = false) {
-  return `<a class="identity" href="#home"><img src="${avatar}" width="36" height="36" alt=""><strong>${compact ? 'Canyon Pan' : tr('Canyon Pan', '潘谕 · Canyon')}</strong></a>`;
+function identity() {
+  return `<a class="identity" href="#home">${toastie}<strong>canyon pan</strong></a>`;
 }
 function nav(active, compact = false) {
   return `<nav aria-label="${tr('Main navigation', '主导航')}">${links.map(([id, en, zh, short]) =>
     `<a href="#${id}" ${active === id ? 'aria-current="page"' : ''}>${tr(en, compact ? short : zh)}</a>`).join('')}</nav>`;
 }
 function profileText() {
-  return `<p class="profile-role">${tr('Content, visual systems & small tools', '内容策划 · 视觉影像 · 自建工具')}</p><p class="profile-bio">${tr(...bio)}</p>`;
+  return `<div class="doodles">${Object.values(doodles).join('')}</div>
+    <p class="profile-role">${tr('Content <em class="hand">direction</em>,<br>visual <em class="hand">systems</em>', '内容<em class="hand">策划</em>、<br>影像与<em class="hand">小工具</em>')}</p><p class="profile-bio">${tr(...bio)}</p>`;
 }
 function external(href, label) {
   return `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
@@ -104,7 +103,7 @@ function utilities() {
     ${wechatButton(icon('chat') + tr('WeChat', '微信'))}
     ${external(github, icon('github') + 'GitHub ↗')}
     ${external(linkedin, icon('linkedin') + 'LinkedIn ↗')}
-    ${pdf(icon('file') + tr('Résumé PDF ↓', '简历 PDF ↓'))}
+    ${pdf(icon('file') + tr('Résumé PDF', '简历 PDF'))}
     </div>`;
 }
 function themeLabel() {
@@ -126,15 +125,15 @@ function renderShell(active) {
   document.querySelector('.skip-link').textContent = tr('Skip to content', '跳到正文');
   sidebar.innerHTML = `<div class="sidebar-body">${identity()}${profileText()}${utilities()}${nav(active)}</div>
     <div class="sidebar-footer">${controls()}</div>`;
-  mobile.innerHTML = `<div class="mobile-top">${identity(true)}<div class="mobile-controls">${controls(true)}<button type="button" class="icon-button" data-menu aria-haspopup="dialog" aria-label="${tr('Open menu', '打开菜单')}">${icon('menu')}</button></div></div>${nav(active, true)}`;
+  mobile.innerHTML = `<div class="mobile-top">${identity()}<div class="mobile-controls">${controls(true)}<button type="button" class="icon-button" data-menu aria-haspopup="dialog" aria-label="${tr('Open menu', '打开菜单')}">${icon('menu')}</button></div></div>${nav(active, true)}`;
   drawer.innerHTML = `<div class="drawer-head"><h2 id="drawer-title">Canyon Pan</h2><button type="button" class="icon-button" data-close autofocus aria-label="${tr('Close menu', '关闭菜单')}">×</button></div>${profileText()}${utilities()}${nav(active)}`;
   updateThemeButtons();
 }
 function actions(closing = false) {
-  return `<div class="actions">${emailLink(tr('Copy Email', '复制邮箱'))}${closing ? wechatButton(tr('WeChat QR', '微信扫码')) : ''}${pdf(tr('Résumé PDF ↗', '简历 PDF ↗'))}</div>`;
+  return `<div class="actions">${emailLink(closing ? 'Email' : tr('Copy Email', '复制邮箱'))}${closing ? wechatButton(tr('WeChat', '微信')) : ''}${pdf(closing ? tr('Résumé ↗', '简历 ↗') : tr('Résumé PDF ↗', '简历 PDF ↗'))}</div>`;
 }
 function footer() {
-  return `<footer class="page-footer"><span>© 2026 Canyon Pan</span><span>${tr('Guangzhou, China', '中国 · 广州')}</span><button type="button" data-top>${tr('Back to top ↑', '回到顶部 ↑')}</button></footer>`;
+  return `<footer class="page-footer"><span>© 2026 Canyon Pan</span><button type="button" data-top>${tr('Back to top ↑', '回到顶部 ↑')}</button></footer>`;
 }
 function heading(title, subtitle) {
   return `<header class="page-heading"><h1 tabindex="-1">${title}</h1><p>${subtitle}</p></header>`;
@@ -142,93 +141,102 @@ function heading(title, subtitle) {
 
 function renderHome() {
   main.innerHTML = `<section class="studio" aria-labelledby="wordmark-title">
-    <div class="studio-desk">
-      <div class="artifacts">${artifacts.map(([id, file, href, label, category, note], index) => `
-        <a class="artifact artifact--${id}" href="${href}" data-artifact="${index}" aria-description="${tr(...note)}">
-          <div class="artifact-frame"><span class="artifact-window" aria-hidden="true"><i></i><i></i><i></i></span><img src="${thumb(file)}" alt="" decoding="async"></div>
-          <span class="artifact-label">${tr(...label)}<span aria-hidden="true">↗</span></span>
-        </a>`).join('')}</div>
-      <div class="discovery" aria-live="polite"></div>
+    <div class="keychain">
+      <div class="carabiner">${chain}</div>
+      ${charms.map(([id, file, , label, category], index) => `
+        <div class="swing swing--${id}">
+          <button type="button" class="charm" data-charm="${index}" aria-expanded="false" aria-controls="inspector" aria-label="${tr(...label)}">
+            <span class="links" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="pendant"><img src="${asset(file)}" alt="" decoding="async"></span>
+            <span class="charm-pill"><span class="hand">${tr(...label)}</span>${tr(...category)}</span>
+          </button>
+        </div>`).join('')}
     </div>
+    <aside id="inspector" class="charm-inspector" aria-labelledby="charm-title" hidden>
+      <button class="icon-button" data-dismiss aria-label="${tr('Close', '关闭')}">✕</button>
+      <div class="charm-info" aria-live="polite"></div>
+      <div class="steps">
+        <button data-step="-1" aria-label="${tr('Previous charm', '上一件')}">‹</button>
+        <span></span>
+        <button data-step="1" aria-label="${tr('Next charm', '下一件')}">›</button>
+      </div>
+    </aside>
     <div class="wordmark">
-      <h1 id="wordmark-title" tabindex="-1">${mark('canyon-mark')} <span>canyon pan</span></h1>
-      <p>${tr('between brand stories, films, and quiet tools—making ideas tangible.', '在内容、影像与趁手工具之间，把想法做成能被感受到的东西。')}</p>
+      <h1 id="wordmark-title" tabindex="-1" aria-label="canyon">can${toastie}yon</h1>
+      <p>${tr(
+        `making visuals that help ideas move ${doodles.film}, connect ${doodles.sparkle}, and stay memorable ${doodles.bread}`,
+        `把想法做成看得见的影像 ${doodles.film}、<br>连得上的视觉 ${doodles.sparkle}，和趁手的工具 ${doodles.bread}`
+      )}</p>
     </div>
   </section>
-  <section class="filmstrip" aria-labelledby="filmstrip-title" ${stripPaused ? 'data-paused' : ''}>
-    <div class="filmstrip-heading"><h2 id="filmstrip-title">${tr('Studio prints', '工作室剪影')}</h2><button class="pause-strip" type="button" data-pause></button></div>
+  <section class="filmstrip" aria-label="${tr('Studio prints', '工作室剪影')}">
+    <button class="pause-strip" type="button" data-pause></button>
     <div class="print-viewport"><div class="print-track">${[false, true].map((duplicate) => `
       <div class="print-set" ${duplicate ? 'aria-hidden="true"' : ''}>${prints.map(([file, en, zh]) => `
         <button type="button" class="print" ${duplicate ? 'tabindex="-1"' : ''} data-image="${asset(file)}" data-caption="${tr(en, zh)}">
-          <img data-thumb="${thumb(file)}" width="286" height="202" alt="" decoding="async"><span>${tr(en, zh)}</span>
+          <img src="${asset(file)}" alt="" loading="lazy" decoding="async"><span class="hand">${tr(en, zh)}</span>
         </button>`).join('')}</div>`).join('')}</div></div>
   </section>
   <div class="home-bottom"><section class="closing">
-    <div class="closing-copy"><p class="eyebrow">${tr('thanks for stopping by', '谢谢来逛')}</p>
-    <h2>${tr('Let’s make something together.', '有意思的事，一起做点什么。')}</h2>
-    <p>${tr('Open to cross-border brand content roles, visual collaborations, or just swapping notes on AI & workflows.', '无论是跨境品牌内容合作、视觉项目，还是单纯交流 AI 与效率工具，都欢迎随时聊聊。')}</p>
-    ${actions(true)}</div>${mark('closing-mark')}
+    <div class="closing-copy"><p class="hand closing-eyebrow">${tr('thanks for stopping by!', '谢谢来逛！')}</p>
+    <h2>${tr('Let’s make<br>something<br>together.', '有意思的事，<br>一起做点什么。')}</h2>
+    ${actions(true)}</div>
+    <div class="desk-art">${desk}</div>
   </section>${footer()}</div>`;
 
-  const cluster = main.querySelector('.artifacts');
-  const discovery = main.querySelector('.discovery');
-  const defaultCaption = `<span class="discovery-tag">${tr('Studio desk', '工作台')}</span><span class="discovery-note">${tr('Pick up a piece to see what’s behind it.', '选一件感兴趣的作品，看看它背后的故事。')}</span>`;
-  discovery.innerHTML = defaultCaption;
-  let pointerCard;
-  let focusCard;
-  let currentCard;
-  const updateDiscovery = () => {
-    const card = pointerCard || focusCard;
-    if (card === currentCard) return;
-    currentCard?.classList.remove('is-active');
-    currentCard = card;
-    cluster.classList.toggle('has-active', Boolean(card));
-    if (!card) {
-      discovery.innerHTML = defaultCaption;
-      return;
+  updatePause(main.querySelector('.filmstrip'));
+  const studio = main.querySelector('.studio');
+  const inspector = studio.querySelector('.charm-inspector');
+  const buttons = [...studio.querySelectorAll('[data-charm]')];
+  const dismiss = inspector.querySelector('[data-dismiss]');
+  let current = 0;
+  function showCharm(index) {
+    current = (index + charms.length) % charms.length;
+    const [, file, href, title, category, story, role] = charms[current];
+    buttons.forEach((button, position) => button.setAttribute('aria-expanded', position === current));
+    inspector.querySelector('.charm-info').innerHTML = `
+      <img src="${asset(file)}" alt="">
+      <p class="hand">${tr(...category)}</p>
+      <h2 id="charm-title">${tr(...title)}</h2>
+      <strong>${tr(...role)}</strong>
+      <p>${tr(...story)}</p>
+      <a href="${href}">${tr('Open case →', '打开详情 →')}</a>`;
+    inspector.querySelector('.steps span').textContent = `${current + 1} / ${charms.length}`;
+    if (inspector.hidden) {
+      inspector.hidden = false;
+      dismiss.focus({ preventScroll: true });
     }
-    card.classList.add('is-active');
-    const [, , href, label, category, note] = artifacts[Number(card.dataset.artifact)];
-    // The artifact link already provides the keyboard stop for this same destination.
-    discovery.innerHTML = `<span class="discovery-tag">${tr(...category)}</span>
-      <span class="discovery-note"><strong>${tr(...label)}</strong> · ${tr(...note)}</span>
-      <a tabindex="-1" href="${href}">${tr('Explore →', '进去看看 →')}</a>`;
+  }
+  function closeInspector(restoreFocus) {
+    inspector.hidden = true;
+    buttons[current].setAttribute('aria-expanded', 'false');
+    if (restoreFocus) buttons[current].focus({ preventScroll: true });
+  }
+  buttons.forEach((button, index) => button.onclick = () => showCharm(index));
+  dismiss.onclick = () => closeInspector(true);
+  inspector.querySelectorAll('[data-step]').forEach((button) => {
+    button.onclick = () => showCharm(current + Number(button.dataset.step));
+  });
+  studio.onpointermove = (event) => {
+    if (reducedMotion.matches || event.pointerType !== 'mouse') return;
+    const bounds = studio.getBoundingClientRect();
+    studio.style.setProperty('--sway', `${(event.clientX - bounds.left - bounds.width / 2) / bounds.width * 5}deg`);
   };
-  const desk = main.querySelector('.studio-desk');
-  desk.addEventListener('pointerover', (event) => {
-    if (event.pointerType === 'touch') return;
-    const card = event.target.closest('[data-artifact]');
-    if (card) { pointerCard = card; updateDiscovery(); }
-  });
-  desk.addEventListener('pointerleave', () => { pointerCard = null; updateDiscovery(); });
-  desk.addEventListener('focusin', (event) => {
-    focusCard = event.target.closest('[data-artifact]');
-    pointerCard = null;
-    updateDiscovery();
-  });
-  desk.addEventListener('focusout', (event) => {
-    if (desk.contains(event.relatedTarget)) return;
-    focusCard = null;
-    updateDiscovery();
-  });
-  const strip = main.querySelector('.filmstrip');
-  updatePause(strip);
-  const printImages = [...strip.querySelectorAll('img[data-thumb]')];
-  const observer = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting || !target.isConnected) continue;
-      const index = printImages.indexOf(target);
-      // Fetch the next print before it scrolls into view.
-      for (const image of printImages.slice(index, index + 2)) {
-        if (!image.hasAttribute('src')) image.src = image.dataset.thumb;
-      }
-      strip.classList.add('is-ready');
-      observer.unobserve(target);
-    }
-  }, { rootMargin: '60px' });
-  printImages.forEach((image) => observer.observe(image));
-  viewObserver = observer;
+  studio.onpointerleave = () => studio.style.removeProperty('--sway');
 }
+
+document.addEventListener('pointerdown', (event) => {
+  const inspector = main.querySelector('.charm-inspector:not([hidden])');
+  if (inspector && !event.target.closest('.charm, .charm-inspector')) {
+    inspector.hidden = true;
+    main.querySelector('.charm[aria-expanded="true"]')?.setAttribute('aria-expanded', 'false');
+  }
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
+    main.querySelector('.charm-inspector:not([hidden]) [data-dismiss]')?.click();
+  }
+});
 
 function updatePause(strip) {
   strip.toggleAttribute('data-paused', stripPaused);

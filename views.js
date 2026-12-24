@@ -58,7 +58,6 @@ export function renderView(main, route, data, layout, projectFilter) {
   const filmPoster = (id) => asset(`studio-thumbs/${mediaFile(id)}.webp`);
   const filmCover = (index) => {
     if (index === 0) return 'project-evidence/project-02-film-01.webp';
-    if (index === 7) return 'studio-thumbs/film-7-cover.webp';
     return `covers/canyon-film-${index}.webp`;
   };
   const filmURL = (id, featured) => featured
@@ -128,7 +127,7 @@ export function renderView(main, route, data, layout, projectFilter) {
     const observer = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
       if (isIntersecting && target.isConnected) {
         if (target.dataset.poster && !target.poster) target.poster = target.dataset.poster;
-        if (!target.hasAttribute('data-preview-only') && !target.hasAttribute('src')) target.src = target.dataset.media;
+        if (!target.hasAttribute('src')) target.src = target.dataset.media;
       } else if (!target.paused) {
         target.pause();
       }
