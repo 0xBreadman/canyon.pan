@@ -22,8 +22,7 @@
     {
       "binding": "DB",
       "database_name": "canyon-guestbook-db",
-      // Run `npx wrangler d1 create canyon-guestbook-db` and replace with your real database_id
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+      "database_id": "93ec48d0-f05e-4593-b669-0ac3f92fe62c"
     }
   ]
 }

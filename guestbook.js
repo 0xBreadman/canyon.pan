@@ -1,6 +1,6 @@
 // Set this to your deployed Cloudflare Worker URL (see guestbook-worker/README.md),
 // e.g. 'https://canyon-guestbook.<your-subdomain>.workers.dev'
-export const GUESTBOOK_API = '';
+export const GUESTBOOK_API = 'https://canyon-guestbook.py1844636897.workers.dev';
 
 const LOCAL_STORAGE_KEY = 'canyon-guestbook-local-v1';
 
