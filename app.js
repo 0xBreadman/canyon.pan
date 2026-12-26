@@ -1,4 +1,4 @@
-import { toastie, doodles, chain, desk } from './doodles.js?v=4.3';
+import { toastie, doodles, chain, desk } from './doodles.js?v=4.4';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -48,12 +48,13 @@ const aliases = {
   board: 'guestbook', notes: 'guestbook', messages: 'guestbook',
 };
 const charms = [
-  ['bread', 'doodles/bread-charm.webp', '#about', ['About Canyon', '关于潘谕'], ['Personal', '个人'], ['6+ years across brand content, film sets, AI workflows and internal tools.', '6 年出海内容与影像实践，从脚本片场走到 AI 工作流与工具落地。'], ['Content Lead & AI Builder', '内容负责人与 AI 落地']],
-  ['film', 'project-evidence/project-02-film-02.webp', '#works/films', ['Brand Films', '品牌联名与影片'], ['Film', '影像'], ['Turned an IP collab into a 10M-level campaign—plus 43 films in motion.', '把 IP 联名做成千万级传播事件，也是我做影像的起点。'], ['Film direction & production', '影片策划与制作']],
-  ['influencer', 'dashboards/influencer-overview.webp', '#projects?focus=02', ['Influencer Radar', '红人情报看板'], ['Data tool', '数据工具'], ['Tracking 6,000+ creators & 4 US search sources in one live radar.', '把 6,000+ 达人和美区 4 源搜索趋势装进一套日常看板。'], ['Metric modeling & AI build', '指标建模与 AI 落地']],
-  ['shopify', 'dashboards/shopify-overview.webp', '#projects?focus=03', ['Shopify Ops Radar', 'Shopify 经营预警台'], ['Data tool', '数据工具'], ['Connecting viral traffic to live SKU health, heatmaps & margin alerts.', '社媒打爆流量之后，帮站内守住库存、断码和毛利。'], ['Ops diagnosis & AI build', '经营诊断与工具落地']],
-  ['prompt', 'prompt-dock/live-panel.webp', '#projects?focus=04', ['Prompt Dock', 'Prompt Dock'], ['macOS app', 'macOS 应用'], ['A local-first macOS prompt launcher born from daily AI workflows.', '给自己写的本地优先 macOS 提示词面板，一个手势调出工作流。'], ['Product design & build', '产品设计与开发']],
-  ['site', 'site-cases/workspace-home-desktop.webp', '#works/websites', ['Web Visuals', '网站视觉探索'], ['Web taste', '视觉探索'], ['Three personal visual explorations across jewelry, footwear & workspace.', '首饰、球鞋、桌搭——三组表达个人网站审美与视觉方向的探索。'], ['Art direction & web taste', '视觉策划与审美表达']],
+  ['bread', 'doodles/bread-charm.webp', '#about/experience', ['Canyon', '个人履历'], ['Experience', '查看履历 ↗']],
+  ['gpt', 'charms/gpt-charm.svg', '#projects', ['ChatGPT', 'ChatGPT'], ['Projects & AI', '项目与落地 ↗']],
+  ['sneaker', 'charms/sneaker-charm.png', '#works/websites', ['Footwear', '球鞋视觉'], ['Web Visuals', '网站审美 ↗']],
+  ['wuhuang', 'charms/wuhuang-charm.png', '#works/films', ['Wuhuang IP', '吾皇联名'], ['Brand Films', '品牌影像 ↗']],
+  ['claude', 'charms/claude-charm.svg', '#projects', ['Claude', 'Claude'], ['Projects & AI', '项目与落地 ↗']],
+  ['gemini', 'charms/gemini-charm.svg', '#projects', ['Gemini', 'Gemini'], ['Projects & AI', '项目与落地 ↗']],
+  ['jewelry', 'charms/jewelry-charm.png', '#works/websites', ['Jewelry', '首饰视觉'], ['Web Visuals', '网站审美 ↗']],
 ];
 const prints = [
   ['project-evidence/project-02-film-02.webp', 'Sweetnight × Wuhuang', '吾皇联名主视觉'],
@@ -143,26 +144,17 @@ function heading(title, subtitle) {
 
 function renderHome() {
   main.innerHTML = `<section class="studio" aria-labelledby="wordmark-title">
-    <div class="keychain">
+    <div class="keychain" aria-label="${tr('Interactive keychain navigation', '交互挂件导航')}">
       <div class="carabiner">${chain}</div>
-      ${charms.map(([id, file, , label, category], index) => `
+      ${charms.map(([id, file, href, label, dest]) => `
         <div class="swing swing--${id}">
-          <button type="button" class="charm" data-charm="${index}" aria-expanded="false" aria-controls="inspector" aria-label="${tr(...label)}">
+          <a class="charm" href="${href}" aria-label="${tr(...label)} — ${tr(...dest)}">
             <span class="links" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <span class="pendant"><img src="${asset(file)}" alt="" decoding="async"></span>
-            <span class="charm-pill"><span class="hand">${tr(...label)}</span>${tr(...category)}</span>
-          </button>
+            <span class="charm-pill"><strong>${tr(...label)}</strong><span>${tr(...dest)}</span></span>
+          </a>
         </div>`).join('')}
     </div>
-    <aside id="inspector" class="charm-inspector" aria-labelledby="charm-title" hidden>
-      <button class="icon-button" data-dismiss aria-label="${tr('Close', '关闭')}">✕</button>
-      <div class="charm-info" aria-live="polite"></div>
-      <div class="steps">
-        <button data-step="-1" aria-label="${tr('Previous charm', '上一件')}">‹</button>
-        <span></span>
-        <button data-step="1" aria-label="${tr('Next charm', '下一件')}">›</button>
-      </div>
-    </aside>
     <div class="wordmark">
       <h1 id="wordmark-title" tabindex="-1" aria-label="canyon">can${toastie}yon</h1>
       <p>${tr(
@@ -188,57 +180,38 @@ function renderHome() {
 
   updatePause(main.querySelector('.filmstrip'));
   const studio = main.querySelector('.studio');
-  const inspector = studio.querySelector('.charm-inspector');
-  const buttons = [...studio.querySelectorAll('[data-charm]')];
-  const dismiss = inspector.querySelector('[data-dismiss]');
-  let current = 0;
-  function showCharm(index) {
-    current = (index + charms.length) % charms.length;
-    const [, file, href, title, category, story, role] = charms[current];
-    buttons.forEach((button, position) => button.setAttribute('aria-expanded', position === current));
-    inspector.querySelector('.charm-info').innerHTML = `
-      <img src="${asset(file)}" alt="">
-      <p class="hand">${tr(...category)}</p>
-      <h2 id="charm-title">${tr(...title)}</h2>
-      <strong>${tr(...role)}</strong>
-      <p>${tr(...story)}</p>
-      <a href="${href}">${tr('Open case →', '打开详情 →')}</a>`;
-    inspector.querySelector('.steps span').textContent = `${current + 1} / ${charms.length}`;
-    if (inspector.hidden) {
-      inspector.hidden = false;
-      dismiss.focus({ preventScroll: true });
+  const keychain = studio.querySelector('.keychain');
+  let collapseTimer = 0;
+
+  const setSpread = (open) => {
+    clearTimeout(collapseTimer);
+    if (open) {
+      keychain.classList.add('is-spread');
+    } else {
+      collapseTimer = setTimeout(() => {
+        if (!keychain.matches(':hover') && !keychain.matches(':focus-within')) {
+          keychain.classList.remove('is-spread');
+        }
+      }, 120);
     }
-  }
-  function closeInspector(restoreFocus) {
-    inspector.hidden = true;
-    buttons[current].setAttribute('aria-expanded', 'false');
-    if (restoreFocus) buttons[current].focus({ preventScroll: true });
-  }
-  buttons.forEach((button, index) => button.onclick = () => showCharm(index));
-  dismiss.onclick = () => closeInspector(true);
-  inspector.querySelectorAll('[data-step]').forEach((button) => {
-    button.onclick = () => showCharm(current + Number(button.dataset.step));
+  };
+
+  keychain.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') setSpread(true);
   });
+  keychain.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') setSpread(false);
+  });
+  keychain.addEventListener('focusin', () => setSpread(true));
+  keychain.addEventListener('focusout', () => setSpread(false));
+
   studio.onpointermove = (event) => {
     if (reducedMotion.matches || event.pointerType !== 'mouse') return;
     const bounds = studio.getBoundingClientRect();
-    studio.style.setProperty('--sway', `${(event.clientX - bounds.left - bounds.width / 2) / bounds.width * 5}deg`);
+    studio.style.setProperty('--sway', `${(event.clientX - bounds.left - bounds.width / 2) / bounds.width * 3.2}deg`);
   };
   studio.onpointerleave = () => studio.style.removeProperty('--sway');
 }
-
-document.addEventListener('pointerdown', (event) => {
-  const inspector = main.querySelector('.charm-inspector:not([hidden])');
-  if (inspector && !event.target.closest('.charm, .charm-inspector')) {
-    inspector.hidden = true;
-    main.querySelector('.charm[aria-expanded="true"]')?.setAttribute('aria-expanded', 'false');
-  }
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
-    main.querySelector('.charm-inspector:not([hidden]) [data-dismiss]')?.click();
-  }
-});
 
 function updatePause(strip) {
   strip.toggleAttribute('data-paused', stripPaused);
