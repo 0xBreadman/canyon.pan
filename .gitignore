@@ -1,3 +1,7 @@
 ._*
 **/._*
 assets/portfolio-web/
+.env
+.dev.vars
+guestbook-worker/.wrangler/
+guestbook-worker/node_modules/

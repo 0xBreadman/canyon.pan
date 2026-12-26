@@ -67,7 +67,7 @@ export const portfolio = [
 export const filmMeta = {
   1: {
     featured: true,
-    title: ['Sweet Secret × Wuhuang Hero Film', '甜秘密 × 吾皇联名主宣片'],
+    title: ['Sweetnight × Wuhuang Hero Film', '甜秘密 × 吾皇联名主宣片'],
     role: ['Creative direction · Script · Post', '创意统筹 · 脚本 · 后期'],
     note: ['10M-level cross-platform buzz', '千万级全平台话题声量'],
   },
@@ -78,7 +78,7 @@ export const filmMeta = {
   },
   3: {
     featured: true,
-    title: ['Sweet Secret 30s Brand Commercial', '甜秘密 30 秒品牌主宣片'],
+    title: ['Sweetnight 30s Brand Commercial', '甜秘密 30 秒品牌主宣片'],
     role: ['Script · Production · Editing', '脚本 · 制作统筹 · 剪辑'],
     note: ['30s core brand proposition', '30 秒品牌核心卖点表达'],
   },

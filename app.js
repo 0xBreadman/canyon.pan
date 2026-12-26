@@ -1,4 +1,4 @@
-import { toastie, doodles, chain, desk } from './doodles.js';
+import { toastie, doodles, chain, desk } from './doodles.js?v=4.3';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -31,39 +31,41 @@ const icons = {
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 
 const bio = [
-  'Based in Guangzhou. I direct brand films, shape independent sites, and build small tools in code. Off the clock: chasing good light, tinkering with AI, and baking ideas.',
-  '常驻广州。平时做品牌影像、独立站视觉，也顺手用代码给自己写点趁手的小工具。工作之外：逛展、拍点光影、折腾 AI 和各种好玩的东西。',
+  'Based in Guangzhou. Six years in cross-border brand content & film—now turning content strategy, AI workflows, and internal tools into real business leverage. Off the clock: exhibitions, good light, AI tinkering, and baking ideas.',
+  '常驻广州。做过 6 年出海品牌内容与影像，现在专注把内容策略、AI 工作流和内部小工具真正落地到业务里。工作之外：逛展、拍光影、折腾 AI，也欢迎朋友来这儿串门。',
 ];
 const links = [
-  ['home', 'Home', '首页', '首页'],
-  ['projects', 'Projects', '项目与工具', '项目'],
-  ['works', 'Works', '网站与影像', '作品'],
-  ['about', 'About', '关于与履历', '关于'],
+  ['home', 'Home', 'Home', '首页', '首页'],
+  ['projects', 'Projects', 'Projects', '项目与落地', '项目'],
+  ['works', 'Works', 'Works', '网站与影像', '作品'],
+  ['about', 'About & CV', 'About', '关于与履历', '履历'],
+  ['guestbook', 'Guestbook', 'Board', '留言看板', '留言'],
 ];
 const aliases = {
   profile: 'home', top: 'home', websites: 'works/websites', work: 'works/websites',
   'site-cases': 'works/websites', films: 'works/films', archive: 'works/films',
   contact: 'about/contact', experience: 'about/experience',
+  board: 'guestbook', notes: 'guestbook', messages: 'guestbook',
 };
 const charms = [
-  ['bread', 'doodles/bread-charm.webp', '#about', ['About Canyon', '关于潘谕'], ['Personal', '个人'], ['6+ years across scripting, film sets, independent sites and tooling.', '6 年跨境内容与影像实践，从脚本片场到增长工具。'], ['Content director & maker', '内容策划与工具开发']],
+  ['bread', 'doodles/bread-charm.webp', '#about', ['About Canyon', '关于潘谕'], ['Personal', '个人'], ['6+ years across brand content, film sets, AI workflows and internal tools.', '6 年出海内容与影像实践，从脚本片场走到 AI 工作流与工具落地。'], ['Content Lead & AI Builder', '内容负责人与 AI 落地']],
   ['film', 'project-evidence/project-02-film-02.webp', '#works/films', ['Brand Films', '品牌联名与影片'], ['Film', '影像'], ['Turned an IP collab into a 10M-level campaign—plus 43 films in motion.', '把 IP 联名做成千万级传播事件，也是我做影像的起点。'], ['Film direction & production', '影片策划与制作']],
-  ['influencer', 'dashboards/influencer-overview.webp', '#projects?focus=05', ['Influencer Radar', '红人情报看板'], ['Data tool', '数据工具'], ['Tracking 6,000+ creators & 4 US search sources in one live radar.', '把 6,000+ 达人和美区 4 源搜索趋势装进一套日常看板。'], ['Creator research & development', '红人研究与工具开发']],
-  ['shopify', 'dashboards/shopify-overview.webp', '#projects?focus=06', ['Shopify Ops Radar', 'Shopify 经营预警台'], ['Data tool', '数据工具'], ['Connecting viral traffic to live SKU health, heatmaps & margin alerts.', '社媒打爆流量之后，帮站内守住库存、断码和毛利。'], ['Inventory & margin analysis', '库存与毛利分析']],
-  ['prompt', 'prompt-dock/live-panel.webp', '#projects?focus=07', ['Prompt Dock', 'Prompt Dock'], ['macOS app', 'macOS 应用'], ['A local-first macOS prompt launcher born from daily AI workflows.', '给自己写的本地优先 macOS 提示词面板，一个手势调出工作流。'], ['Product design & development', '产品设计与开发']],
-  ['site', 'site-cases/workspace-home-desktop.webp', '#works/websites', ['Site Worlds', '独立站视觉实验'], ['Web design', '网页设计'], ['Four distinct visual worlds across lingerie, jewelry, footwear & workspace.', '内衣、首饰、球鞋、桌搭——四种不同气质的独立站视觉世界。'], ['Art direction & web design', '视觉策划与网页设计']],
+  ['influencer', 'dashboards/influencer-overview.webp', '#projects?focus=02', ['Influencer Radar', '红人情报看板'], ['Data tool', '数据工具'], ['Tracking 6,000+ creators & 4 US search sources in one live radar.', '把 6,000+ 达人和美区 4 源搜索趋势装进一套日常看板。'], ['Metric modeling & AI build', '指标建模与 AI 落地']],
+  ['shopify', 'dashboards/shopify-overview.webp', '#projects?focus=03', ['Shopify Ops Radar', 'Shopify 经营预警台'], ['Data tool', '数据工具'], ['Connecting viral traffic to live SKU health, heatmaps & margin alerts.', '社媒打爆流量之后，帮站内守住库存、断码和毛利。'], ['Ops diagnosis & AI build', '经营诊断与工具落地']],
+  ['prompt', 'prompt-dock/live-panel.webp', '#projects?focus=04', ['Prompt Dock', 'Prompt Dock'], ['macOS app', 'macOS 应用'], ['A local-first macOS prompt launcher born from daily AI workflows.', '给自己写的本地优先 macOS 提示词面板，一个手势调出工作流。'], ['Product design & build', '产品设计与开发']],
+  ['site', 'site-cases/workspace-home-desktop.webp', '#works/websites', ['Web Visuals', '网站视觉探索'], ['Web taste', '视觉探索'], ['Three personal visual explorations across jewelry, footwear & workspace.', '首饰、球鞋、桌搭——三组表达个人网站审美与视觉方向的探索。'], ['Art direction & web taste', '视觉策划与审美表达']],
 ];
 const prints = [
-  ['site-cases/lingerie-home.webp', 'Lingerie homepage', '内衣独立站首页'],
-  ['project-evidence/project-02-film-02.webp', 'Campaign key visual', '吾皇联名主视觉'],
-  ['dashboards/influencer-viral.webp', 'Viral content analysis', '红人爆款四象限'],
-  ['site-cases/footwear-home.webp', 'Footwear homepage', '球鞋独立站首页'],
-  ['dashboards/shopify-matrix.webp', 'Inventory heatmap', '规格库存热力图'],
+  ['project-evidence/project-02-film-02.webp', 'Sweetnight × Wuhuang', '吾皇联名主视觉'],
+  ['studio-thumbs/media-006.webp', 'Good Dreams Naturally', '自然会有好梦'],
+  ['site-cases/footwear-home.webp', 'Footwear visual study', '球鞋视觉探索'],
   ['project-evidence/project-02-proof-01.webp', 'On set', '片场拍摄现场'],
-  ['site-cases/jewelry-about.webp', 'Jewelry brand story', '首饰品牌故事'],
-  ['prompt-dock/live-presets.webp', 'Prompt Dock presets', 'Prompt Dock 工作预设'],
-  ['site-cases/workspace-configurator-desktop.webp', 'Workspace configurator', '桌搭产品配置器'],
-  ['dashboards/influencer-trends.webp', 'US search trends', '美区搜索趋势'],
+  ['studio-thumbs/media-024.webp', 'Offline creator chat', '线下达人专访'],
+  ['site-cases/jewelry-about.webp', 'Jewelry visual study', '首饰视觉探索'],
+  ['studio-thumbs/media-038.webp', 'AI wig campaign', 'AI 广告视觉'],
+  ['site-cases/workspace-home-desktop.webp', 'Workspace visual study', '桌搭视觉探索'],
+  ['dashboards/influencer-overview.webp', 'Influencer radar', '红人情报看板'],
+  ['dashboards/shopify-overview.webp', 'Shopify ops radar', '经营预警台'],
 ];
 
 let routeVersion = 0;
@@ -78,12 +80,12 @@ function identity() {
   return `<a class="identity" href="#home">${toastie}<strong>canyon pan</strong></a>`;
 }
 function nav(active, compact = false) {
-  return `<nav aria-label="${tr('Main navigation', '主导航')}">${links.map(([id, en, zh, short]) =>
-    `<a href="#${id}" ${active === id ? 'aria-current="page"' : ''}>${tr(en, compact ? short : zh)}</a>`).join('')}</nav>`;
+  return `<nav aria-label="${tr('Main navigation', '主导航')}">${links.map(([id, en, enShort, zh, zhShort]) =>
+    `<a href="#${id}" ${active === id ? 'aria-current="page"' : ''}>${tr(compact ? enShort : en, compact ? zhShort : zh)}</a>`).join('')}</nav>`;
 }
 function profileText() {
   return `<div class="doodles">${Object.values(doodles).join('')}</div>
-    <p class="profile-role">${tr('Content <em class="hand">direction</em>,<br>visual <em class="hand">systems</em>', '内容<em class="hand">策划</em>、<br>影像与<em class="hand">小工具</em>')}</p><p class="profile-bio">${tr(...bio)}</p>`;
+    <p class="profile-role">${tr('Content <em class="hand">Lead</em>,<br>AI Content & <em class="hand">Systems</em>', '内容负责人 ·<br>AI <em class="hand">内容</em>与<em class="hand">工具</em>落地')}</p><p class="profile-bio">${tr(...bio)}</p>`;
 }
 function external(href, label) {
   return `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`;
@@ -130,7 +132,7 @@ function renderShell(active) {
   updateThemeButtons();
 }
 function actions(closing = false) {
-  return `<div class="actions">${emailLink(closing ? 'Email' : tr('Copy Email', '复制邮箱'))}${closing ? wechatButton(tr('WeChat', '微信')) : ''}${pdf(closing ? tr('Résumé ↗', '简历 ↗') : tr('Résumé PDF ↗', '简历 PDF ↗'))}</div>`;
+  return `<div class="actions">${emailLink(closing ? 'Email' : tr('Copy Email', '复制邮箱'))}${closing ? wechatButton(tr('WeChat', '微信')) : ''}${pdf(closing ? tr('Résumé ↗', '简历 ↗') : tr('Résumé PDF ↗', '简历 PDF ↗'))}<a href="#guestbook">${tr('Guestbook ↗', '留言板 ↗')}</a></div>`;
 }
 function footer() {
   return `<footer class="page-footer"><span>© 2026 Canyon Pan</span><button type="button" data-top>${tr('Back to top ↑', '回到顶部 ↑')}</button></footer>`;
@@ -164,8 +166,8 @@ function renderHome() {
     <div class="wordmark">
       <h1 id="wordmark-title" tabindex="-1" aria-label="canyon">can${toastie}yon</h1>
       <p>${tr(
-        `making visuals that help ideas move ${doodles.film}, connect ${doodles.sparkle}, and stay memorable ${doodles.bread}`,
-        `把想法做成看得见的影像 ${doodles.film}、<br>连得上的视觉 ${doodles.sparkle}，和趁手的工具 ${doodles.bread}`
+        `turning brand ideas into films that move ${doodles.film},<br>AI workflows that scale ${doodles.sparkle}, and tools teams actually use ${doodles.bread}`,
+        `把想法做成看得见的影像 ${doodles.film}、<br>跑得起来的 AI 工作流 ${doodles.sparkle}，和团队爱用的工具 ${doodles.bread}`
       )}</p>
     </div>
   </section>
@@ -256,7 +258,7 @@ function locationRoute() {
   const params = new URLSearchParams(query);
   const path = Object.hasOwn(aliases, hash) ? aliases[hash] : hash || 'home';
   const film = /^case\/film-([0-7])$/.exec(path);
-  const website = /^case\/web-([0-3])$/.exec(path);
+  const website = /^case\/web-([0-2])$/.exec(path);
   if (film) return { page: 'works', view: 'film-detail', path, index: Number(film[1]), target: params.get('pick') ? `film-${params.get('pick')}` : '' };
   if (website) return { page: 'works', view: 'website-detail', path, index: Number(website[1]) };
   if (path === 'works/films') return { page: 'works', view: 'films', path };
@@ -267,6 +269,9 @@ function locationRoute() {
   }
   if (path === 'about' || path === 'about/contact' || path === 'about/experience') {
     return { page: 'about', view: 'about', path, target: path.split('/')[1] };
+  }
+  if (path === 'guestbook') {
+    return { page: 'guestbook', view: 'guestbook', path };
   }
   return { page: 'home', view: 'home', path: 'home' };
 }
@@ -282,10 +287,17 @@ async function render({ preserveScroll = false, filterButton } = {}) {
   main.setAttribute('aria-busy', 'true');
   try {
     const filmView = route.view === 'films' || route.view === 'film-detail';
-    const [views, data] = route.page === 'home' ? [] : await Promise.all([
-      import('./views.js'),
-      filmView ? import('./films.js') : import('./data.js'),
-    ]);
+    let views;
+    let data;
+    let guestbookMod;
+    if (route.page === 'guestbook') {
+      guestbookMod = await import('./guestbook.js?v=4.3');
+    } else if (route.page !== 'home') {
+      [views, data] = await Promise.all([
+        import('./views.js?v=4.3'),
+        filmView ? import('./films.js?v=4.3') : import('./data.js?v=4.3'),
+      ]);
+    }
     if (version !== routeVersion) return;
     viewObserver?.disconnect();
     viewObserver = undefined;
@@ -296,14 +308,16 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     });
     renderShell(route.page);
     main.dataset.view = route.view;
-    if (!views) {
+    const layout = { tr, asset, portrait, linkedin, external, heading, actions, footer, qr };
+    if (guestbookMod) {
+      viewObserver = guestbookMod.renderGuestbook(main, layout);
+    } else if (!views) {
       renderHome();
     } else {
       if (route.view === 'projects') {
         if (route.focus) projectFilter = 'all';
         else if (!samePath || route.filter) projectFilter = ['brand', 'tools'].includes(route.filter) ? route.filter : 'all';
       }
-      const layout = { tr, asset, portrait, linkedin, external, heading, actions, footer, qr };
       viewObserver = views.renderView(main, route, data, layout, projectFilter);
     }
     main.setAttribute('aria-busy', 'false');

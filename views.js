@@ -11,14 +11,25 @@ export function renderView(main, route, data, layout, projectFilter) {
   }
 
   function renderProjects(projects, focus) {
+    const toolCount = projects.filter((p) => p.category === 'ai-tools').length;
+    const brandCount = projects.length - toolCount;
     const filters = [
-      ['all', 'All (7)', '全部 (7)'],
-      ['brand', 'Brand & Growth (4)', '品牌与增长 (4)'],
-      ['tools', 'Systems & Tools (3)', '自建系统与工具 (3)'],
+      ['all', `All (${projects.length})`, `全部 (${projects.length})`],
+      ['tools', `AI & Internal Tools (${toolCount})`, `AI 落地与自建工具 (${toolCount})`],
+      ['brand', `Brand & Growth (${brandCount})`, `品牌内容与增长 (${brandCount})`],
     ];
-    const shown = projects.filter((project) => projectFilter === 'all' || (Number(project.index) <= 4) === (projectFilter === 'brand'));
+    const shown = projects.filter((project) =>
+      projectFilter === 'all' ||
+      (projectFilter === 'tools' ? project.category === 'ai-tools' : project.category === 'brand')
+    );
     main.innerHTML = `<div class="page">
-      ${heading(tr('Projects & Tools', '项目与自建工具'), tr('Brand stories, content systems and tools built for everyday work.', '从品牌故事与内容增长，到日常工作中自己做的工具。'))}
+      ${heading(
+        tr('Projects & AI Systems', '项目与 AI 落地'),
+        tr(
+          'From cross-border brand growth and AI content workflows to internal tools built for everyday bottlenecks.',
+          '从出海品牌内容增长与 AI 生产工作流，到为业务痛点亲手落地的内部工具（按近期与含金量排序）。'
+        )
+      )}
       <div class="filters" aria-label="${tr('Filter projects', '筛选项目')}">${filters.map(([id, en, zh]) =>
         `<button type="button" data-filter="${id}" aria-pressed="${projectFilter === id}">${tr(en, zh)}</button>`).join('')}</div>
       <div class="project-list">${shown.map((project) => `<article id="project-${project.index}" class="project-card ${focus === project.index ? 'is-picked' : ''}" tabindex="-1">
@@ -33,7 +44,7 @@ export function renderView(main, route, data, layout, projectFilter) {
         </div>
         <dl class="project-metrics">${project.metrics.map(([value, label]) =>
           `<div><dt>${tr(...label)}</dt><dd>${tr(...value)}</dd></div>`).join('')}</dl>
-        ${project.shots ? `<div class="project-shots ${project.index === '01' || project.index === '02' ? 'project-shots--evidence' : ''}">
+        ${project.shots ? `<div class="project-shots ${project.shotLayout === 'evidence' ? 'project-shots--evidence' : ''}">
           ${project.shots.map(shotMarkup).join('')}</div>` : ''}
         ${project.anonymized ? `<p class="anonymized">${tr('Anonymized demo data', '界面数据已脱敏')}</p>` : ''}
       </article>`).join('')}</div>
@@ -70,8 +81,9 @@ export function renderView(main, route, data, layout, projectFilter) {
       <div class="work-copy"><h3>${title}</h3><span aria-hidden="true">↗</span><p>${subtitle}</p></div></a>`;
   }
   function renderWorks(films, data) {
+    const webCount = data.websites ? data.websites.length : 3;
     const tabs = [
-      ['websites', tr('Website Design (4)', '网站案例 (4)')],
+      ['websites', tr(`Web Visuals (${webCount})`, `网站审美 (${webCount})`)],
       ['films', tr('Film & Motion (43)', '视频作品 (43)')],
     ];
     let content;
@@ -88,21 +100,28 @@ export function renderView(main, route, data, layout, projectFilter) {
         <div class="work-grid">${portfolio.map((group, index) => card(`#case/film-${index}`,
           tr(group.title, groupZh[group.title]), tr(...group.summary), imageMarkup(filmCover(index), ''), 'film-card')).join('')}</div></section>`;
     } else {
-      content = `<section class="works-section" aria-label="${tr('Website cases', '网站案例')}"><div class="work-grid">${data.websites.map((site, index) =>
-        card(`#case/web-${index}`, tr(...site.title), tr(...site.headline), imageMarkup(site.shots[0][0], ''), 'site-card')).join('')}</div></section>`;
+      content = `<section class="works-section" aria-label="${tr('Web visual explorations', '网站审美探索')}">
+        <p class="works-note">${tr(
+          'Personal visual & web taste explorations—expressing how I think about brand mood, editorial hierarchy, and independent-site craft.',
+          '以下 3 组为个人独立站视觉与页面审美探索，用来表达我在品牌调性、排版层级与独立站搭建上的审美判断。'
+        )}</p>
+        <div class="work-grid">${data.websites.map((site, index) =>
+          card(`#case/web-${index}`, tr(...site.title), tr(...site.headline), imageMarkup(site.shots[0][0], ''), 'site-card')).join('')}</div>
+      </section>`;
     }
     main.innerHTML = `<div class="page">
-      ${heading(tr('Works', '网站与影像'), tr('Independent site visuals, brand films and experiments in motion.', '独立站视觉、品牌影片和一些动态影像实验。'))}
+      ${heading(tr('Works', '网站与影像'), tr('Personal web visual explorations, brand commercials, and AI-driven motion.', '独立站审美探索、品牌影片与 AI 动态影像实验。'))}
       <nav class="segments" aria-label="${tr('Browse works', '浏览作品')}">${tabs.map(([id, label]) =>
         `<a href="#works/${id}" ${id === (films ? 'films' : 'websites') ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
       ${content}${footer()}</div>`;
   }
   function caseBack(films) {
-    return `<a class="back-link" href="#works/${films ? 'films' : 'websites'}">← ${films ? tr('Film & Motion', '视频作品') : tr('Website Design', '网站案例')}</a>`;
+    return `<a class="back-link" href="#works/${films ? 'films' : 'websites'}">← ${films ? tr('Film & Motion', '视频作品') : tr('Web Visuals', '网站审美')}</a>`;
   }
   function renderWebDetail(site) {
     main.innerHTML = `<div class="page">
       ${caseBack(false)}
+      ${site.tag ? `<p class="site-tag">${tr(...site.tag)}</p>` : ''}
       ${heading(tr(...site.title), tr(...site.summary))}
       <div class="site-gallery">${site.shots.map(shotMarkup).join('')}</div>
       ${footer()}</div>`;
@@ -137,24 +156,28 @@ export function renderView(main, route, data, layout, projectFilter) {
   }
 
   const capabilities = [
-    [['Content planning', '内容策划'], ['Brand stories, campaign concepts, scripts and storyboards.', '品牌内容、活动创意与脚本分镜。'], '#projects', ['Explore projects', '查看项目']],
-    [['Film production', '视频制作'], ['On-set production, editing and creative testing for paid and social.', '拍摄执行、剪辑后期与广告、社媒素材测试。'], '#works/films', ['Watch films', '查看影片']],
-    [['Site visuals', '站点视觉'], ['Independent-site content, product visuals and AI-assisted production.', '独立站内容、产品视觉与 AI 辅助制作。'], '#works/websites', ['Explore websites', '查看网站案例']],
-    [['Workflow tools', '效率与数据工具'], ['Creator research, inventory alerts and prompt management.', '选题洞察、库存预警与提示词管理。'], '#projects?filter=tools', ['See the tools', '查看自建工具']],
+    [['Content & growth lead', '内容策略与增长负责'], ['Brand narratives, campaign concepts, independent-site content and measurable conversion loops.', '品牌内容方向、独立站表达、红人体系与可追踪的转化闭环。'], '#projects?filter=brand', ['Explore brand cases', '查看增长项目']],
+    [['AI content workflows', 'AI 内容工作流落地'], ['Prompt systems, image-to-video pipelines and A/B hook testing that scale creative output.', '提示词沉淀、图生视频管线与投放结构测试，让团队稳定提效扩量。'], '#projects?focus=01', ['See AI output results', '查看 AI 实战']],
+    [['Internal AI tooling', '企业内部 AI 工具落地'], ['Turning recurring ops & content bottlenecks into lightweight web radars and native tools.', '把业务里反复出现的痛点（竞品追踪、断码预警、Prompt 复用）做成真正在用的系统。'], '#projects?filter=tools', ['See built systems', '查看自建工具']],
+    [['Film & visual taste', '影像制作与视觉审美'], ['End-to-end commercial direction, video VI standards, and cohesive web art direction.', '从脚本片场到后期交付的全链路把控，以及统一的品牌与独立站审美判断。'], '#works/films', ['Watch films & visuals', '查看作品']],
   ];
   const workflow = [
-    ['Define the brief', '梳理需求'], ['Plan the script', '策划脚本'], ['Shoot or generate', '拍摄或生成'], ['Edit & deliver', '剪辑交付'], ['Test & refine', '测试复盘'],
+    ['Spot the bottleneck', '定位业务痛点'], ['Shape the concept', '策略与脚本'], ['Shoot or generate', '实拍或 AI 生成'], ['Ship system / cut', '交付内容或工具'], ['Measure & iterate', '复盘迭代'],
   ];
 
   function renderAbout(experience) {
     main.innerHTML = `<div class="page about-page">
       <section class="about-intro"><div class="about-photo"><img src="${portrait}" width="1122" height="1402" alt="${tr('Portrait of Canyon Pan', '潘谕的肖像')}" decoding="async"></div>
-        <div class="about-copy"><p class="eyebrow">${tr('Guangzhou, China · 6+ years', '中国广州 · 6 年以上内容经验')}</p>
+        <div class="about-copy"><p class="eyebrow">${tr('Guangzhou, China · Content Lead · AI Content & Systems', '中国广州 · 内容负责人 / AI 内容与工具落地')}</p>
         <h1 tabindex="-1">${tr('Hi, I’m Canyon.', '你好，我是潘谕。')}</h1>
-        <p>${tr('I’m happiest somewhere between a script, a film set and a prototype. Over the past six years I’ve made brand films, shaped independent sites and built tools for the questions that keep coming up in the work.', '我喜欢在脚本、片场和原型之间来回切换。这六年多里，我做过品牌影片和独立站视觉，也会把工作里反复遇到的问题，做成自己和团队用得上的工具。')}</p>
-        <p class="education">${tr('South China Normal University · Environmental Art / Visual Design', '华南师范大学 · 环境艺术 / 视觉设计')}</p></div>
+        <p>${tr('I sit between brand storytelling, film production, and practical AI tooling. Over the past six years in cross-border DTC, I’ve built brand films and content systems—and whenever a workflow kept slowing the team down, I used AI coding to turn the fix into a real tool.', '我长期站在品牌内容、影像片场和 AI 落地之间。这六年多的出海品牌经历里，我带过拍摄团队、跑过从 0 到 1 的内容增长，也习惯把业务里反复卡住团队的痛点，结合 AI 编程直接做成每天能用的内部工具。')}</p>
+        <p class="education">${tr('South China Normal University · Environmental Art / Visual Design', '华南师范大学 · 环境艺术 / 视觉设计')}</p>
+        <div class="about-quick-links">
+          <a href="#about/experience">${tr('Jump to experience ↓', '直接看工作经历 ↓')}</a>
+          <a href="#guestbook">${tr('Leave a note on Guestbook →', '去留言板串门 →')}</a>
+        </div></div>
       </section>
-      <section class="about-section"><h2>${tr('What I do', '能力与日常工作流')}</h2>
+      <section class="about-section"><h2>${tr('What I bring', '核心能力与工作流')}</h2>
         <div class="capability-grid">${capabilities.map(([title, description, href, link]) =>
           `<article><h3>${tr(...title)}</h3><p>${tr(...description)}</p><a href="${href}">${tr(...link)} →</a></article>`).join('')}</div>
         <h3 class="workflow-title">${tr('How I work', '日常工作流')}</h3>
@@ -166,7 +189,7 @@ export function renderView(main, route, data, layout, projectFilter) {
           <h3>${tr(...item.company)}</h3><p class="timeline-role">${tr(...item.role)}</p>
           <p class="timeline-scope">${tr(...item.scope)}</p><p>${tr(...item.detail)}</p></div></li>`).join('')}</ol>
       </section>
-      <section id="contact" class="about-section" tabindex="-1"><h2>${tr('Say hi', '联系与扫码')}</h2>
+      <section id="contact" class="about-section" tabindex="-1"><h2>${tr('Say hi', '联系与串门')}</h2>
         <div class="contact-grid">
           <figure>${qr('wechat')}<figcaption><strong>${tr('WeChat', '微信')}</strong><span>${tr('Scan to connect', '扫码联系')}</span></figcaption></figure>
           <figure>${qr('linkedin')}<figcaption><strong>${tr('LinkedIn', '领英')}</strong>${external(linkedin, tr('Open profile ↗', '查看主页 ↗'))}</figcaption></figure>
