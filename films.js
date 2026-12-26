@@ -109,9 +109,10 @@ export const filmMeta = {
     note: ['SEA TikTok conversion asset', '东南亚 TikTok 转化素材'],
   },
   9: {
-    title: ['Deodorant Spray TikTok (MY)', '除臭喷雾产品片（马来西亚）'],
+    featured: true,
+    title: ['GMEELAN Sakura Spray Demo (MY)', 'GMEELAN 樱花喷雾产品片（马来西亚）'],
     role: ['Script · Shoot · Edit', '脚本 · 拍摄 · 剪辑'],
-    note: ['Pain-point demo · Malaysia', '痛点演示 · 马来西亚市场'],
+    note: ['Pain-point demo · Malaysia', '痛点演示与质感呈现 · 马来西亚市场'],
   },
   10: {
     title: ['Underarm Brightening — Hook A2 (MY)', '腋下美白产品片 A2 变体（马来西亚）'],

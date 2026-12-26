@@ -84,7 +84,7 @@ function renderNotesMarkup(notes, tr, isEn) {
     const bodyText = isEn && note.contentEn ? note.contentEn : note.content;
     const dateText = formatDate(note.created_at, isEn);
     const authorHtml = note.website
-      ? `<a href="${escapeHTML(note.website)}" target="_blank" rel="noopener noreferrer">${escapeHTML(note.author)} ↗</a>`
+      ? `<a href="${escapeHTML(note.website)}" target="_blank" rel="noopener noreferrer">${escapeHTML(note.author)}</a>`
       : `<span>${escapeHTML(note.author)}</span>`;
 
     return `<article class="gb-note gb-note--${tint} ${note.pinned ? 'is-pinned' : ''}" style="--tilt:${tilt}deg">
@@ -171,7 +171,7 @@ export function renderGuestbook(main, layout) {
         </div>
 
         <div class="gb-submit-row">
-          <button type="submit" class="gb-submit">${tr('Pin to board →', '贴到看板 →')}</button>
+          <button type="submit" class="gb-submit">${tr('Pin to board', '贴到看板')}</button>
           <p class="gb-status" role="status" aria-live="polite"></p>
         </div>
       </form>

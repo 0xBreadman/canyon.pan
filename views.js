@@ -40,7 +40,7 @@ export function renderView(main, route, data, layout, projectFilter) {
           <p class="project-role">${tr(...project.role)}</p>
           <p>${tr(...project.summary)}</p>
           <ul>${project.bullets.map((line) => `<li>${tr(...line)}</li>`).join('')}</ul>
-          ${project.source ? external(project.source, tr('View source ↗', '查看源代码 ↗')) : ''}
+          ${project.source ? external(project.source, tr('View source', '查看源代码')) : ''}
         </div>
         <dl class="project-metrics">${project.metrics.map(([value, label]) =>
           `<div><dt>${tr(...label)}</dt><dd>${tr(...value)}</dd></div>`).join('')}</dl>
@@ -66,9 +66,12 @@ export function renderView(main, route, data, layout, projectFilter) {
     square: ['Square', '方形'], classic: ['Portrait · 3:4', '竖屏 · 3:4'],
   };
   const mediaFile = (id) => `media-${String(id).padStart(3, '0')}`;
-  const filmPoster = (id) => asset(`studio-thumbs/${mediaFile(id)}.webp`);
+  const jpgThumbs = new Set([3, 7, 8, 9, 11, 12, 20, 27, 38]);
+  const filmPoster = (id) => asset(`studio-thumbs/${mediaFile(id)}.${jpgThumbs.has(id) ? 'jpg' : 'webp'}`);
   const filmCover = (index) => {
     if (index === 0) return 'project-evidence/project-02-film-01.webp';
+    if (index === 1) return 'studio-thumbs/media-003.jpg';
+    if (index === 2) return 'studio-thumbs/media-009.jpg';
     return `covers/canyon-film-${index}.webp`;
   };
   const filmURL = (id, featured) => featured
@@ -78,7 +81,7 @@ export function renderView(main, route, data, layout, projectFilter) {
 
   function card(href, title, subtitle, image, variant = '') {
     return `<a class="work-card ${variant}" href="${href}"><div class="work-cover">${image}</div>
-      <div class="work-copy"><h3>${title}</h3><span aria-hidden="true">↗</span><p>${subtitle}</p></div></a>`;
+      <div class="work-copy"><h3>${title}</h3><p>${subtitle}</p></div></a>`;
   }
   function renderWorks(films, data) {
     const webCount = data.websites ? data.websites.length : 3;
@@ -94,7 +97,7 @@ export function renderView(main, route, data, layout, projectFilter) {
         return card(`#case/film-${index}?pick=${id}`, tr(...meta.title), tr(group.title, groupZh[group.title]),
           `<img src="${filmPoster(id)}" alt="" loading="lazy" decoding="async">`, 'pick-card');
       }));
-      content = `<section class="works-section"><h2>${tr('8 Featured Picks', '精选代表作 · 先看这 8 支')}</h2>
+      content = `<section class="works-section"><h2>${tr('9 Featured Picks · All 8 Categories', '精选代表作 · 8 大类别全覆盖')}</h2>
         <div class="featured-grid">${picks.join('')}</div></section>
         <section class="works-section"><h2>${tr('Browse by category', '按类别浏览')}</h2>
         <div class="work-grid">${portfolio.map((group, index) => card(`#case/film-${index}`,
@@ -116,7 +119,7 @@ export function renderView(main, route, data, layout, projectFilter) {
       ${content}${footer()}</div>`;
   }
   function caseBack(films) {
-    return `<a class="back-link" href="#works/${films ? 'films' : 'websites'}">← ${films ? tr('Film & Motion', '视频作品') : tr('Web Visuals', '网站审美')}</a>`;
+    return `<a class="back-link" href="#works/${films ? 'films' : 'websites'}">${films ? tr('Back to Film & Motion', '返回视频作品') : tr('Back to Web Visuals', '返回网站审美')}</a>`;
   }
   function renderWebDetail(site) {
     main.innerHTML = `<div class="page">
@@ -173,13 +176,13 @@ export function renderView(main, route, data, layout, projectFilter) {
         <p>${tr('I sit between brand storytelling, film production, and practical AI tooling. Over the past six years in cross-border DTC, I’ve built brand films and content systems—and whenever a workflow kept slowing the team down, I used AI coding to turn the fix into a real tool.', '我长期站在品牌内容、影像片场和 AI 落地之间。这六年多的出海品牌经历里，我带过拍摄团队、跑过从 0 到 1 的内容增长，也习惯把业务里反复卡住团队的痛点，结合 AI 编程直接做成每天能用的内部工具。')}</p>
         <p class="education">${tr('South China Normal University · Environmental Art / Visual Design', '华南师范大学 · 环境艺术 / 视觉设计')}</p>
         <div class="about-quick-links">
-          <a href="#about/experience">${tr('Jump to experience ↓', '直接看工作经历 ↓')}</a>
-          <a href="#guestbook">${tr('Leave a note on Guestbook →', '去留言板串门 →')}</a>
+          <a href="#about/experience">${tr('Experience', '直接看工作经历')}</a>
+          <a href="#guestbook">${tr('Guestbook', '去留言板串门')}</a>
         </div></div>
       </section>
       <section class="about-section"><h2>${tr('What I bring', '核心能力与工作流')}</h2>
         <div class="capability-grid">${capabilities.map(([title, description, href, link]) =>
-          `<article><h3>${tr(...title)}</h3><p>${tr(...description)}</p><a href="${href}">${tr(...link)} →</a></article>`).join('')}</div>
+          `<article><h3>${tr(...title)}</h3><p>${tr(...description)}</p><a href="${href}">${tr(...link)}</a></article>`).join('')}</div>
         <h3 class="workflow-title">${tr('How I work', '日常工作流')}</h3>
         <ol class="workflow">${workflow.map((step) => `<li>${tr(...step)}</li>`).join('')}</ol>
       </section>
@@ -192,7 +195,7 @@ export function renderView(main, route, data, layout, projectFilter) {
       <section id="contact" class="about-section" tabindex="-1"><h2>${tr('Say hi', '联系与串门')}</h2>
         <div class="contact-grid">
           <figure>${qr('wechat')}<figcaption><strong>${tr('WeChat', '微信')}</strong><span>${tr('Scan to connect', '扫码联系')}</span></figcaption></figure>
-          <figure>${qr('linkedin')}<figcaption><strong>${tr('LinkedIn', '领英')}</strong>${external(linkedin, tr('Open profile ↗', '查看主页 ↗'))}</figcaption></figure>
+          <figure>${qr('linkedin')}<figcaption><strong>${tr('LinkedIn', '领英')}</strong>${external(linkedin, tr('Open profile', '查看主页'))}</figcaption></figure>
         </div>${actions()}
       </section>${footer()}</div>`;
   }

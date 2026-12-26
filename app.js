@@ -1,4 +1,4 @@
-import { toastie, doodles, chain, desk } from './doodles.js?v=4.4';
+import { toastie, doodles, chain, desk } from './doodles.js?v=4.5';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -48,25 +48,37 @@ const aliases = {
   board: 'guestbook', notes: 'guestbook', messages: 'guestbook',
 };
 const charms = [
-  ['bread', 'doodles/bread-charm.webp', '#about/experience', ['Canyon', '个人履历'], ['Experience', '查看履历 ↗']],
-  ['gpt', 'charms/gpt-charm.svg', '#projects', ['ChatGPT', 'ChatGPT'], ['Projects & AI', '项目与落地 ↗']],
-  ['sneaker', 'charms/sneaker-charm.png', '#works/websites', ['Footwear', '球鞋视觉'], ['Web Visuals', '网站审美 ↗']],
-  ['wuhuang', 'charms/wuhuang-charm.png', '#works/films', ['Wuhuang IP', '吾皇联名'], ['Brand Films', '品牌影像 ↗']],
-  ['claude', 'charms/claude-charm.svg', '#projects', ['Claude', 'Claude'], ['Projects & AI', '项目与落地 ↗']],
-  ['gemini', 'charms/gemini-charm.svg', '#projects', ['Gemini', 'Gemini'], ['Projects & AI', '项目与落地 ↗']],
-  ['jewelry', 'charms/jewelry-charm.png', '#works/websites', ['Jewelry', '首饰视觉'], ['Web Visuals', '网站审美 ↗']],
+  ['bread', 'doodles/bread-charm.webp', '#about/experience', ['Canyon', '个人履历'], ['Experience', '查看履历']],
+  ['gpt', 'charms/gpt-charm.svg', '#projects', ['ChatGPT', 'ChatGPT'], ['Projects & AI', '项目与落地']],
+  ['sneaker', 'charms/sneaker-charm.png', '#works/websites', ['Footwear', '球鞋视觉'], ['Web Visuals', '网站审美']],
+  ['wuhuang', 'charms/wuhuang-charm.png', '#works/films', ['Wuhuang IP', '吾皇联名'], ['Brand Films', '品牌影像']],
+  ['claude', 'charms/claude-charm.svg', '#projects', ['Claude', 'Claude'], ['Projects & AI', '项目与落地']],
+  ['gemini', 'charms/gemini-charm.svg', '#projects', ['Gemini', 'Gemini'], ['Projects & AI', '项目与落地']],
+  ['jewelry', 'charms/jewelry-charm.png', '#works/websites', ['Jewelry', '首饰视觉'], ['Web Visuals', '网站审美']],
 ];
 const prints = [
-  ['project-evidence/project-02-film-02.webp', 'Sweetnight × Wuhuang', '吾皇联名主视觉'],
+  ['project-evidence/project-02-film-02.webp', 'Sweetnight × Wuhuang', '甜秘密 × 吾皇联名'],
+  ['studio-thumbs/media-003.jpg', 'Sweetnight 30s Commercial', '甜秘密 30 秒主宣片'],
   ['studio-thumbs/media-006.webp', 'Good Dreams Naturally', '自然会有好梦'],
-  ['site-cases/footwear-home.webp', 'Footwear visual study', '球鞋视觉探索'],
-  ['project-evidence/project-02-proof-01.webp', 'On set', '片场拍摄现场'],
-  ['studio-thumbs/media-024.webp', 'Offline creator chat', '线下达人专访'],
-  ['site-cases/jewelry-about.webp', 'Jewelry visual study', '首饰视觉探索'],
-  ['studio-thumbs/media-038.webp', 'AI wig campaign', 'AI 广告视觉'],
-  ['site-cases/workspace-home-desktop.webp', 'Workspace visual study', '桌搭视觉探索'],
-  ['dashboards/influencer-overview.webp', 'Influencer radar', '红人情报看板'],
-  ['dashboards/shopify-overview.webp', 'Shopify ops radar', '经营预警台'],
+  ['studio-thumbs/media-024.webp', 'Offline Creator Interview', '线下活动达人专访'],
+  ['studio-thumbs/media-009.jpg', 'GMEELAN Sakura Spray', 'GMEELAN 樱花喷雾'],
+  ['studio-thumbs/media-027.jpg', 'Sea Buckthorn Lazy Cream', '海茴香懒人霜主图'],
+  ['studio-thumbs/media-007.jpg', 'Blue Tansy Facial Oil', '蓝艾菊精华产品片'],
+  ['studio-thumbs/media-011.jpg', 'Glostar Pearl Serum', 'Glostar 珍珠精华'],
+  ['studio-thumbs/media-020.jpg', 'Wig Creator Collab', '假发红人佩戴合作'],
+  ['studio-thumbs/media-038.jpg', 'AI Wig Performance Ad', '假发 AI 投放广告'],
+  ['studio-thumbs/media-008.jpg', 'GMEELAN Brightening', 'GMEELAN 樱花嫩肤'],
+  ['studio-thumbs/media-012.jpg', '2026 Bob Wig Trends', '2026 Bob 假发趋势'],
+];
+const shelfSystems = [
+  ['#projects?focus=02', 'dashboards/influencer-overview.webp', 'radar.internal', ['Influencer Radar', '红人情报雷达'], ['6,000+ creators · 4 US search trends · Cloudflare D1', '6,000+ 达人档案 · 美区 4 源趋势 · Cloudflare D1']],
+  ['#projects?focus=03', 'dashboards/shopify-overview.webp', 'ops.shopify.radar', ['Shopify Ops Radar', 'Shopify 经营预警台'], ['7 views · SKU heatmap · 1-click A4 morning brief', '7 大实战视图 · 规格库存热力 · 一键 A4 双语晨报']],
+  ['#projects?focus=04', 'prompt-dock/live-presets.webp', 'Prompt Dock.app', ['Prompt Dock', 'Prompt Dock'], ['Local-first macOS launcher for daily AI workflows', '本地优先 macOS 提示词面板 · 开源效率工具']],
+];
+const shelfSites = [
+  ['#case/web-0', 'site-cases/jewelry-about.webp', 'adornyu / jewelry', ['Jewelry', '首饰视觉探索'], ['Editorial storytelling & warm hierarchy', '品牌叙事节奏与温暖色彩秩序']],
+  ['#case/web-1', 'site-cases/footwear-home.webp', 'murmur / footwear', ['Footwear', '球鞋视觉探索'], ['Bold display type & curated collection grid', '强表现力排版与精选鞋墙栅格']],
+  ['#case/web-2', 'site-cases/workspace-home-desktop.webp', 'modular / workspace', ['Workspace', '桌搭视觉探索'], ['Restrained layout & product configurator', '克制商业界面与模块化产品配置器']],
 ];
 
 let routeVersion = 0;
@@ -104,8 +116,8 @@ function utilities() {
   return `<div class="utilities">
     ${emailLink(email, icon('mail'))}
     ${wechatButton(icon('chat') + tr('WeChat', '微信'))}
-    ${external(github, icon('github') + 'GitHub ↗')}
-    ${external(linkedin, icon('linkedin') + 'LinkedIn ↗')}
+    ${external(github, icon('github') + 'GitHub')}
+    ${external(linkedin, icon('linkedin') + 'LinkedIn')}
     ${pdf(icon('file') + tr('Résumé PDF', '简历 PDF'))}
     </div>`;
 }
@@ -133,16 +145,33 @@ function renderShell(active) {
   updateThemeButtons();
 }
 function actions(closing = false) {
-  return `<div class="actions">${emailLink(closing ? 'Email' : tr('Copy Email', '复制邮箱'))}${closing ? wechatButton(tr('WeChat', '微信')) : ''}${pdf(closing ? tr('Résumé ↗', '简历 ↗') : tr('Résumé PDF ↗', '简历 PDF ↗'))}<a href="#guestbook">${tr('Guestbook ↗', '留言板 ↗')}</a></div>`;
+  return `<div class="actions">${emailLink(closing ? 'Email' : tr('Copy Email', '复制邮箱'))}${closing ? wechatButton(tr('WeChat', '微信')) : ''}${pdf(closing ? tr('Résumé', '简历') : tr('Résumé PDF', '简历 PDF'))}<a href="#guestbook">${tr('Guestbook', '留言板')}</a></div>`;
 }
 function footer() {
-  return `<footer class="page-footer"><span>© 2026 Canyon Pan</span><button type="button" data-top>${tr('Back to top ↑', '回到顶部 ↑')}</button></footer>`;
+  return `<footer class="page-footer"><span>© 2026 Canyon Pan</span><button type="button" data-top>${tr('Back to top', '回到顶部')}</button></footer>`;
 }
 function heading(title, subtitle) {
   return `<header class="page-heading"><h1 tabindex="-1">${title}</h1><p>${subtitle}</p></header>`;
 }
 
 function renderHome() {
+  const shelfCard = ([href, file, barLabel, title, desc], mode) => `
+    <a class="window-card window-card--${mode}" href="${href}">
+      <div class="window-frame">
+        <div class="window-bar" aria-hidden="true">
+          <span class="window-dots"><i></i><i></i><i></i></span>
+          <span class="window-url">${barLabel}</span>
+        </div>
+        <div class="window-screen">
+          <img src="${asset(file)}" alt="" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="window-meta">
+        <h3>${tr(...title)}</h3>
+        <p>${tr(...desc)}</p>
+      </div>
+    </a>`;
+
   main.innerHTML = `<section class="studio" aria-labelledby="wordmark-title">
     <div class="keychain" aria-label="${tr('Interactive keychain navigation', '交互挂件导航')}">
       <div class="carabiner">${chain}</div>
@@ -163,7 +192,7 @@ function renderHome() {
       )}</p>
     </div>
   </section>
-  <section class="filmstrip" aria-label="${tr('Studio prints', '工作室剪影')}">
+  <section class="filmstrip" aria-label="${tr('Film frames', '视频作品亮眼帧')}">
     <button class="pause-strip" type="button" data-pause></button>
     <div class="print-viewport"><div class="print-track">${[false, true].map((duplicate) => `
       <div class="print-set" ${duplicate ? 'aria-hidden="true"' : ''}>${prints.map(([file, en, zh]) => `
@@ -171,12 +200,36 @@ function renderHome() {
           <img src="${asset(file)}" alt="" loading="lazy" decoding="async"><span class="hand">${tr(en, zh)}</span>
         </button>`).join('')}</div>`).join('')}</div></div>
   </section>
-  <div class="home-bottom"><section class="closing">
-    <div class="closing-copy"><p class="hand closing-eyebrow">${tr('thanks for stopping by!', '谢谢来逛！')}</p>
-    <h2>${tr('Let’s make<br>something<br>together.', '有意思的事，<br>一起做点什么。')}</h2>
-    ${actions(true)}</div>
-    <div class="desk-art">${desk}</div>
-  </section>${footer()}</div>`;
+  <div class="home-bottom">
+    <section class="home-shelf" aria-label="${tr('Systems, tools and web visual explorations', '自建看板与网站视觉陈列')}">
+      <div class="shelf-group">
+        <div class="shelf-head">
+          <div>
+            <p class="eyebrow">${tr('BUILT IN CODE', '自建系统与工具')}</p>
+            <h2>${tr('Internal AI radars & tools', '业务看板与效率工具')}</h2>
+          </div>
+          <a class="shelf-more" href="#projects?filter=tools">${tr('All projects', '查看全部项目')}</a>
+        </div>
+        <div class="shelf-grid">${shelfSystems.map((item) => shelfCard(item, 'app')).join('')}</div>
+      </div>
+      <div class="shelf-group">
+        <div class="shelf-head">
+          <div>
+            <p class="eyebrow">${tr('WEB TASTE', '个人审美表达')}</p>
+            <h2>${tr('Web visual explorations', '独立站网站视觉')}</h2>
+          </div>
+          <a class="shelf-more" href="#works/websites">${tr('All web visuals', '查看全部网站')}</a>
+        </div>
+        <div class="shelf-grid">${shelfSites.map((item) => shelfCard(item, 'site')).join('')}</div>
+      </div>
+    </section>
+    <section class="closing">
+      <div class="closing-copy"><p class="hand closing-eyebrow">${tr('thanks for stopping by!', '谢谢来逛！')}</p>
+      <h2>${tr('Let’s make<br>something<br>together.', '有意思的事，<br>一起做点什么。')}</h2>
+      ${actions(true)}</div>
+      <div class="desk-art">${desk}</div>
+    </section>${footer()}
+  </div>`;
 
   updatePause(main.querySelector('.filmstrip'));
   const studio = main.querySelector('.studio');
@@ -264,11 +317,11 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     let data;
     let guestbookMod;
     if (route.page === 'guestbook') {
-      guestbookMod = await import('./guestbook.js?v=4.3');
+      guestbookMod = await import('./guestbook.js?v=4.5');
     } else if (route.page !== 'home') {
       [views, data] = await Promise.all([
-        import('./views.js?v=4.3'),
-        filmView ? import('./films.js?v=4.3') : import('./data.js?v=4.3'),
+        import('./views.js?v=4.5'),
+        filmView ? import('./films.js?v=4.5') : import('./data.js?v=4.5'),
       ]);
     }
     if (version !== routeVersion) return;
