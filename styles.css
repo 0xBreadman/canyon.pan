@@ -264,6 +264,7 @@ main { min-width: 0; min-height: 100dvh; }
 }
 .shelf-more:hover { color: var(--ink); border-color: var(--strong-border); }
 .shelf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.shelf-grid--systems { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .window-card {
   display: flex; flex-direction: column; min-width: 0;
   border-radius: 18px; border: 1px solid var(--border); background: var(--surface);
@@ -379,7 +380,8 @@ main { min-width: 0; min-height: 100dvh; }
   opacity: 0; transition: opacity .16s ease;
 }
 .image-button:is(:hover, :focus-visible)::after { opacity: 1; }
-.project-shots img[src$="live-panel.webp"] { max-width: 207px; }
+.image-button:has(img[src*="prompt-dock/"]),
+.image-button:has(img[src*="faceveil/"]) { background: #111318; }
 .project-shots img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
 .project-shots figure, .site-gallery figure { min-width: 0; }
 .project-shots figcaption, .site-gallery figcaption { color: var(--secondary); margin-top: 6px; font-size: 12px; }

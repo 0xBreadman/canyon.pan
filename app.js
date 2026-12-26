@@ -1,4 +1,4 @@
-import { toastie, doodles, chain, desk } from './doodles.js?v=4.7';
+import { toastie, doodles, chain, desk } from './doodles.js?v=4.8';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -73,7 +73,8 @@ const prints = [
 const shelfSystems = [
   ['#projects?focus=02', 'dashboards/influencer-overview.webp', 'radar.internal', ['Influencer Radar', '红人情报雷达'], ['6,000+ creators · 4 US search trends · Cloudflare D1', '6,000+ 达人档案 · 美区 4 源趋势 · Cloudflare D1']],
   ['#projects?focus=03', 'dashboards/shopify-overview.webp', 'ops.shopify.radar', ['Shopify Ops Radar', 'Shopify 经营预警台'], ['7 views · SKU heatmap · 1-click A4 morning brief', '7 大实战视图 · 规格库存热力 · 一键 A4 双语晨报']],
-  ['#projects?focus=04', 'prompt-dock/live-presets.webp', 'Prompt Dock.app', ['Prompt Dock', 'Prompt Dock'], ['Local-first macOS launcher for daily AI workflows', '本地优先 macOS 提示词面板 · 开源效率工具']],
+  ['#projects?focus=04', 'prompt-dock/live-presets.jpg', 'Prompt Dock.app', ['Prompt Dock', 'Prompt Dock'], ['Local-first macOS launcher · Pro Studio dark UI', '本地优先 macOS 提示词面板 · Pro Studio 暗色工作台']],
+  ['#projects?focus=05', 'faceveil/faceveil-face.jpg', 'FaceVeil Studio', ['FaceVeil Studio', 'FaceVeil Studio'], ['Batch face softening, depth video & subtitle erase', '本地批量人脸柔化、深度图视频与无痕擦字幕工作台']],
 ];
 const shelfSites = [
   ['#case/web-0', 'site-cases/jewelry-about.webp', 'adornyu / jewelry', ['Jewelry', '首饰'], ['Editorial storytelling & warm hierarchy', '品牌叙事节奏与温暖色彩秩序']],
@@ -210,7 +211,7 @@ function renderHome() {
           </div>
           <a class="shelf-more" href="#projects?filter=tools">${tr('All projects', '查看全部项目')}</a>
         </div>
-        <div class="shelf-grid">${shelfSystems.map((item) => shelfCard(item, 'app')).join('')}</div>
+        <div class="shelf-grid shelf-grid--systems">${shelfSystems.map((item) => shelfCard(item, 'app')).join('')}</div>
       </div>
       <div class="shelf-group">
         <div class="shelf-head">
@@ -290,7 +291,7 @@ function locationRoute() {
   if (path === 'works/films') return { page: 'works', view: 'films', path };
   if (path === 'works' || path === 'works/websites') return { page: 'works', view: 'websites', path };
   if (path === 'projects') {
-    const focus = /^(0[1-7])$/.test(params.get('focus')) ? params.get('focus') : '';
+    const focus = /^(0[1-8])$/.test(params.get('focus')) ? params.get('focus') : '';
     return { page: 'projects', view: 'projects', path, focus, filter: params.get('filter'), target: focus ? `project-${focus}` : '' };
   }
   if (path === 'about' || path === 'about/contact' || path === 'about/experience') {
@@ -317,11 +318,11 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     let data;
     let guestbookMod;
     if (route.page === 'guestbook') {
-      guestbookMod = await import('./guestbook.js?v=4.7');
+      guestbookMod = await import('./guestbook.js?v=4.8');
     } else if (route.page !== 'home') {
       [views, data] = await Promise.all([
-        import('./views.js?v=4.7'),
-        filmView ? import('./films.js?v=4.7') : import('./data.js?v=4.7'),
+        import('./views.js?v=4.8'),
+        filmView ? import('./films.js?v=4.8') : import('./data.js?v=4.8'),
       ]);
     }
     if (version !== routeVersion) return;
