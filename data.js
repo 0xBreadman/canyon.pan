@@ -261,9 +261,9 @@ export const projects = [
 export const websites = [
   {
     title: ["Jewelry", "首饰"],
-    tag: ["Visual Exploration", "视觉审美探索"],
+    tag: ["Website Case", "网站案例"],
     headline: ["A place for small details.", "为细节留出位置。"],
-    summary: ["Personal web visual exploration for an accessories brand: testing editorial storytelling, product education hierarchy, warm palette rhythm and customer-help page clarity.", "个人独立站视觉审美探索：围绕首饰与配件品类，练习品牌叙事节奏、产品教育层级、温暖色彩秩序与帮助中心页面结构。"],
+    summary: ["Visual and content design for an accessories storefront—covering brand storytelling, product education hierarchy, warm palette rhythm and customer-help clarity.", "围绕首饰与配件独立站打造的视觉与内容体系，覆盖品牌故事叙事、产品教育层级、温暖色彩秩序与帮助中心结构。"],
     shots: [
       [
         "site-cases/jewelry-about.webp",
@@ -287,9 +287,9 @@ export const websites = [
   },
   {
     title: ["Footwear", "球鞋"],
-    tag: ["Visual Exploration", "视觉审美探索"],
+    tag: ["Website Case", "网站案例"],
     headline: ["Curating a shelf with a point of view.", "用自己的观点，策划一整面鞋墙。"],
-    summary: ["Personal web visual exploration for a curated footwear storefront: exploring bold display typography, homepage pacing, collection grids and responsive browsing rhythm.", "个人独立站视觉审美探索：围绕精选球鞋品类，练习强表现力标题排版、首页浏览节奏、集合页栅格与响应体验。"],
+    summary: ["Storefront design for a curated footwear site—building bold display typography, homepage pacing, collection grids and responsive browsing rhythm.", "围绕精选球鞋独立站打造的页面体系，建立强表现力标题排版、首页浏览节奏、集合页栅格与响应体验。"],
     shots: [
       [
         "site-cases/footwear-home.webp",
@@ -313,9 +313,9 @@ export const websites = [
   },
   {
     title: ["Workspace", "桌搭"],
-    tag: ["Visual Exploration", "视觉审美探索"],
+    tag: ["Website Case", "网站案例"],
     headline: ["A system that leaves room to arrange.", "一个为自由组合留出空间的系统。"],
-    summary: ["Personal web visual exploration for modular desk objects: combining restrained editorial storytelling with an interactive product configurator across desktop and mobile.", "个人独立站视觉审美探索：为模块化桌面物件构想克制的商业界面，将编辑式品牌叙事与产品配置交互串联到桌面端和移动端。"],
+    summary: ["Restrained commerce experience for modular desk objects—connecting editorial storytelling with an interactive product configurator across desktop and mobile.", "为模块化桌面物件设计的克制商业界面，将编辑式品牌叙事与产品配置交互串联到桌面端和移动端。"],
     shots: [
       [
         "site-cases/workspace-home-desktop.webp",

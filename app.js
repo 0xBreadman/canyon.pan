@@ -1,4 +1,4 @@
-import { toastie, doodles, chain, desk } from './doodles.js?v=4.5';
+import { toastie, doodles, chain, desk } from './doodles.js?v=4.7';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -50,11 +50,11 @@ const aliases = {
 const charms = [
   ['bread', 'doodles/bread-charm.webp', '#about/experience', ['Canyon', '个人履历'], ['Experience', '查看履历']],
   ['gpt', 'charms/gpt-charm.svg', '#projects', ['ChatGPT', 'ChatGPT'], ['Projects & AI', '项目与落地']],
-  ['sneaker', 'charms/sneaker-charm.png', '#works/websites', ['Footwear', '球鞋视觉'], ['Web Visuals', '网站审美']],
+  ['sneaker', 'charms/sneaker-charm.png', '#works/websites', ['Footwear', '球鞋'], ['Website Cases', '网站案例']],
   ['wuhuang', 'charms/wuhuang-charm.png', '#works/films', ['Wuhuang IP', '吾皇联名'], ['Brand Films', '品牌影像']],
   ['claude', 'charms/claude-charm.svg', '#projects', ['Claude', 'Claude'], ['Projects & AI', '项目与落地']],
   ['gemini', 'charms/gemini-charm.svg', '#projects', ['Gemini', 'Gemini'], ['Projects & AI', '项目与落地']],
-  ['jewelry', 'charms/jewelry-charm.png', '#works/websites', ['Jewelry', '首饰视觉'], ['Web Visuals', '网站审美']],
+  ['jewelry', 'charms/jewelry-charm.png', '#works/websites', ['Jewelry', '首饰'], ['Website Cases', '网站案例']],
 ];
 const prints = [
   ['project-evidence/project-02-film-02.webp', 'Sweetnight × Wuhuang', '甜秘密 × 吾皇联名'],
@@ -76,9 +76,9 @@ const shelfSystems = [
   ['#projects?focus=04', 'prompt-dock/live-presets.webp', 'Prompt Dock.app', ['Prompt Dock', 'Prompt Dock'], ['Local-first macOS launcher for daily AI workflows', '本地优先 macOS 提示词面板 · 开源效率工具']],
 ];
 const shelfSites = [
-  ['#case/web-0', 'site-cases/jewelry-about.webp', 'adornyu / jewelry', ['Jewelry', '首饰视觉探索'], ['Editorial storytelling & warm hierarchy', '品牌叙事节奏与温暖色彩秩序']],
-  ['#case/web-1', 'site-cases/footwear-home.webp', 'murmur / footwear', ['Footwear', '球鞋视觉探索'], ['Bold display type & curated collection grid', '强表现力排版与精选鞋墙栅格']],
-  ['#case/web-2', 'site-cases/workspace-home-desktop.webp', 'modular / workspace', ['Workspace', '桌搭视觉探索'], ['Restrained layout & product configurator', '克制商业界面与模块化产品配置器']],
+  ['#case/web-0', 'site-cases/jewelry-about.webp', 'adornyu / jewelry', ['Jewelry', '首饰'], ['Editorial storytelling & warm hierarchy', '品牌叙事节奏与温暖色彩秩序']],
+  ['#case/web-1', 'site-cases/footwear-home.webp', 'murmur / footwear', ['Footwear', '球鞋'], ['Bold display type & curated collection grid', '强表现力排版与精选鞋墙栅格']],
+  ['#case/web-2', 'site-cases/workspace-home-desktop.webp', 'modular / workspace', ['Workspace', '桌搭'], ['Restrained layout & product configurator', '克制商业界面与模块化产品配置器']],
 ];
 
 let routeVersion = 0;
@@ -107,14 +107,14 @@ function pdf(label) {
   return `<a href="${resume}" download="Canyon-Pan-CV.pdf">${label}</a>`;
 }
 function emailLink(label, leadingIcon = '') {
-  return `<a href="mailto:${email}" data-copy>${leadingIcon}<span>${label}</span></a>`;
+  return `<a href="mailto:${email}" title="${email}" data-copy>${leadingIcon}<span>${label}</span></a>`;
 }
 function wechatButton(label) {
   return `<button type="button" data-wechat>${label}</button>`;
 }
 function utilities() {
   return `<div class="utilities">
-    ${emailLink(email, icon('mail'))}
+    ${emailLink('Email', icon('mail'))}
     ${wechatButton(icon('chat') + tr('WeChat', '微信'))}
     ${external(github, icon('github') + 'GitHub')}
     ${external(linkedin, icon('linkedin') + 'LinkedIn')}
@@ -215,10 +215,10 @@ function renderHome() {
       <div class="shelf-group">
         <div class="shelf-head">
           <div>
-            <p class="eyebrow">${tr('WEB TASTE', '个人审美表达')}</p>
-            <h2>${tr('Web visual explorations', '独立站网站视觉')}</h2>
+            <p class="eyebrow">${tr('WEB DESIGN', '网站设计')}</p>
+            <h2>${tr('Website Cases', '网站案例')}</h2>
           </div>
-          <a class="shelf-more" href="#works/websites">${tr('All web visuals', '查看全部网站')}</a>
+          <a class="shelf-more" href="#works/websites">${tr('All cases', '查看全部案例')}</a>
         </div>
         <div class="shelf-grid">${shelfSites.map((item) => shelfCard(item, 'site')).join('')}</div>
       </div>
@@ -275,7 +275,7 @@ function updatePause(strip) {
 
 function qr(kind) {
   const isWechat = kind === 'wechat';
-  const file = isWechat ? 'contact/wechat-qr-source.png' : 'contact/linkedin-qr.png';
+  const file = isWechat ? 'contact/wechat-qr.svg' : 'contact/linkedin-qr.svg';
   const label = isWechat ? tr('Canyon Pan’s WeChat QR code', '潘谕的微信二维码') : tr('Canyon Pan’s LinkedIn QR code', '潘谕的领英二维码');
   return `<div class="qr-paper ${kind}"><div class="qr-code"><img src="${asset(file)}" alt="${label}" loading="lazy" decoding="async"></div></div>`;
 }
@@ -317,11 +317,11 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     let data;
     let guestbookMod;
     if (route.page === 'guestbook') {
-      guestbookMod = await import('./guestbook.js?v=4.6');
+      guestbookMod = await import('./guestbook.js?v=4.7');
     } else if (route.page !== 'home') {
       [views, data] = await Promise.all([
-        import('./views.js?v=4.6'),
-        filmView ? import('./films.js?v=4.6') : import('./data.js?v=4.6'),
+        import('./views.js?v=4.7'),
+        filmView ? import('./films.js?v=4.7') : import('./data.js?v=4.7'),
       ]);
     }
     if (version !== routeVersion) return;

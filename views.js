@@ -86,7 +86,7 @@ export function renderView(main, route, data, layout, projectFilter) {
   function renderWorks(films, data) {
     const webCount = data.websites ? data.websites.length : 3;
     const tabs = [
-      ['websites', tr(`Web Visuals (${webCount})`, `网站审美 (${webCount})`)],
+      ['websites', tr(`Website Cases (${webCount})`, `网站案例 (${webCount})`)],
       ['films', tr('Film & Motion (43)', '视频作品 (43)')],
     ];
     let content;
@@ -103,23 +103,19 @@ export function renderView(main, route, data, layout, projectFilter) {
         <div class="work-grid">${portfolio.map((group, index) => card(`#case/film-${index}`,
           tr(group.title, groupZh[group.title]), tr(...group.summary), imageMarkup(filmCover(index), ''), 'film-card')).join('')}</div></section>`;
     } else {
-      content = `<section class="works-section" aria-label="${tr('Web visual explorations', '网站审美探索')}">
-        <p class="works-note">${tr(
-          'Personal visual & web taste explorations—expressing how I think about brand mood, editorial hierarchy, and independent-site craft.',
-          '以下 3 组为个人独立站视觉与页面审美探索，用来表达我在品牌调性、排版层级与独立站搭建上的审美判断。'
-        )}</p>
+      content = `<section class="works-section" aria-label="${tr('Website cases', '网站案例')}">
         <div class="work-grid">${data.websites.map((site, index) =>
           card(`#case/web-${index}`, tr(...site.title), tr(...site.headline), imageMarkup(site.shots[0][0], ''), 'site-card')).join('')}</div>
       </section>`;
     }
     main.innerHTML = `<div class="page">
-      ${heading(tr('Works', '网站与影像'), tr('Personal web visual explorations, brand commercials, and AI-driven motion.', '独立站审美探索、品牌影片与 AI 动态影像实验。'))}
+      ${heading(tr('Works', '网站与影像'), tr('Independent site cases, brand commercials, and AI-driven motion.', '独立站网站案例、品牌影片与 AI 动态影像。'))}
       <nav class="segments" aria-label="${tr('Browse works', '浏览作品')}">${tabs.map(([id, label]) =>
         `<a href="#works/${id}" ${id === (films ? 'films' : 'websites') ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
       ${content}${footer()}</div>`;
   }
   function caseBack(films) {
-    return `<a class="back-link" href="#works/${films ? 'films' : 'websites'}">${films ? tr('Back to Film & Motion', '返回视频作品') : tr('Back to Web Visuals', '返回网站审美')}</a>`;
+    return `<a class="back-link" href="#works/${films ? 'films' : 'websites'}">${films ? tr('Back to Film & Motion', '返回视频作品') : tr('Back to Website Cases', '返回网站案例')}</a>`;
   }
   function renderWebDetail(site) {
     main.innerHTML = `<div class="page">
