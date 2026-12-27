@@ -825,33 +825,35 @@ body:has(dialog[open]) { overflow: hidden; }
   .keychain { margin-top: 0; }
 }
 @media (max-width: 759px) {
-  .studio { overflow-x: clip; }
+  .studio { overflow-x: clip; padding: 0 8px; }
   .keychain {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2em 1.6em;
-    width: min(100%, 420px); height: auto; font-size: clamp(7.2px, 2.2vw, 9px);
-    padding-bottom: 6px;
+    width: min(100%, 44em); height: 41.5em; margin: -6px auto 0;
+    font-size: clamp(6.5px, 2.04vw, 8.6px);
   }
-  .carabiner { flex: 0 0 100%; width: 8.5em; height: 7.5em; margin-bottom: -.6em; }
+  .carabiner { width: 14.2em; margin: 0 auto; }
   .swing {
-    position: relative; left: auto; top: auto; margin-left: 0; width: 10.6em;
-    transform: none; pointer-events: auto;
+    top: 9.1em;
+    animation: pendulum 4.4s ease-in-out infinite alternate;
   }
-  .charm { --current-angle: 0deg; --length: 2.8em; pointer-events: auto; transform: none; }
-  .keychain:is(:hover, :focus-within, .is-spread) .charm { --current-angle: 0deg; }
+  .swing:nth-child(even) { animation-duration: 5.2s; animation-delay: -2.2s; }
+  /* Artful pre-fanned bouquet on touchscreens so all 7 charms shine clearly without hover */
+  .swing--bread   { --pendant-w: 9.4em;  --mobile-angle: 53deg;  --length: 8.8em;  z-index: 7; }
+  .swing--gpt     { --pendant-w: 8.8em;  --mobile-angle: 35deg;  --length: 16.8em; z-index: 5; }
+  .swing--sneaker { --pendant-w: 12.6em; --mobile-angle: 16deg;  --length: 23.4em; z-index: 5; }
+  .swing--wuhuang { --pendant-w: 11.4em; --mobile-angle: 0deg;   --length: 12.6em; z-index: 8; }
+  .swing--claude  { --pendant-w: 8.8em;  --mobile-angle: -17deg; --length: 23.4em; z-index: 5; }
+  .swing--gemini  { --pendant-w: 8.8em;  --mobile-angle: -35deg; --length: 16.8em; z-index: 5; }
+  .swing--jewelry { --pendant-w: 11.8em; --mobile-angle: -53deg; --length: 9.0em;  z-index: 7; }
+  .charm { --current-angle: var(--mobile-angle, 0deg); }
+  .keychain:is(:hover, :focus-within, .is-spread) .charm { --current-angle: var(--mobile-angle, 0deg); }
   .keychain:is(:hover, :focus-within, .is-spread) .links { height: var(--length); }
-  .pendant { width: 9.2em; transform: none; }
-  .swing--sneaker .pendant, .swing--jewelry .pendant { width: 10.6em; }
-  .charm:is(:hover, :focus-visible) .pendant { transform: scale(1.06); }
-  .charm-pill {
-    position: static; transform: none; opacity: 1; margin-top: 8px;
-    background: var(--surface); color: var(--ink); border: 1px solid var(--border);
-    box-shadow: none; padding: 3px 9px; font-size: 10.5px;
-  }
-  .charm-pill span { display: none; }
-  .wordmark { margin-top: 22px; }
-  .wordmark h1 { font-size: clamp(46px, 13vw, 78px); }
-  .wordmark p { font-size: 14px; margin-top: 16px; }
-  .filmstrip { margin-top: 42px; }
+  .pendant { transform: rotate(calc(var(--current-angle) * -0.78)); }
+  .charm:active .pendant { transform: rotate(calc(var(--current-angle) * -1)) scale(1.12); }
+  .charm-pill { display: none; }
+  .wordmark { margin-top: 8px; }
+  .wordmark h1 { font-size: clamp(46px, 13vw, 76px); }
+  .wordmark p { font-size: 14px; margin-top: 14px; }
+  .filmstrip { margin-top: 38px; }
   .closing { flex-direction: column; align-items: flex-start; padding: 72px 24px 28px; }
   .desk-art { width: min(80%, 260px); align-self: center; }
   .page { padding-top: 35px; }
