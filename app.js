@@ -49,11 +49,11 @@ const aliases = {
 };
 const charms = [
   ['bread', 'doodles/bread-charm.webp', '#about/experience', ['Canyon', '个人履历'], ['Experience', '查看履历']],
-  ['gpt', 'charms/gpt-charm.svg', '#projects', ['ChatGPT', 'ChatGPT'], ['Projects & AI', '项目与落地']],
+  ['gpt', 'charms/gpt-charm.svg?v=5.1', '#projects', ['ChatGPT', 'ChatGPT'], ['Projects & AI', '项目与落地']],
   ['sneaker', 'charms/sneaker-charm.png', '#works/websites', ['Footwear', '球鞋'], ['Website Cases', '网站案例']],
   ['wuhuang', 'charms/wuhuang-charm.png', '#works/films', ['Wuhuang IP', '吾皇联名'], ['Brand Films', '品牌影像']],
-  ['claude', 'charms/claude-charm.svg', '#projects', ['Claude', 'Claude'], ['Projects & AI', '项目与落地']],
-  ['gemini', 'charms/gemini-charm.svg', '#projects', ['Gemini', 'Gemini'], ['Projects & AI', '项目与落地']],
+  ['claude', 'charms/claude-charm.svg?v=5.1', '#projects', ['Claude', 'Claude'], ['Projects & AI', '项目与落地']],
+  ['gemini', 'charms/gemini-charm.svg?v=5.1', '#projects', ['Gemini', 'Gemini'], ['Projects & AI', '项目与落地']],
   ['jewelry', 'charms/jewelry-charm.png', '#works/websites', ['Jewelry', '首饰'], ['Website Cases', '网站案例']],
 ];
 const prints = [

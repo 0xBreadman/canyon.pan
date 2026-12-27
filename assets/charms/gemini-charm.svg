@@ -1,33 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <linearGradient id="gem-base" x1="14" y1="10" x2="114" y2="118" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="55%" stop-color="#f3f6ff"/>
-      <stop offset="100%" stop-color="#e3ebff"/>
-    </linearGradient>
-    <linearGradient id="gem-star" x1="26" y1="24" x2="104" y2="102" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1ba1e3"/>
-      <stop offset="35%" stop-color="#4e86f7"/>
-      <stop offset="70%" stop-color="#9b72cb"/>
-      <stop offset="100%" stop-color="#d96570"/>
-    </linearGradient>
-    <linearGradient id="gem-gloss" x1="20" y1="10" x2="90" y2="70" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
+    <!-- Official Google Gemini 4-color sparkle (Red top-left, Yellow left, Green bottom, Blue right) -->
+    <clipPath id="gem-star-clip">
+      <path transform="translate(22 22) scale(3.5)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/>
+    </clipPath>
+    <radialGradient id="g-red" cx="38%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#EA4335"/>
+      <stop offset="55%" stop-color="#EA4335" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#EA4335" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-yellow" cx="16%" cy="54%" r="46%">
+      <stop offset="0%" stop-color="#FBBC04"/>
+      <stop offset="58%" stop-color="#FBBC04" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FBBC04" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-green" cx="46%" cy="86%" r="46%">
+      <stop offset="0%" stop-color="#34A853"/>
+      <stop offset="58%" stop-color="#34A853" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#34A853" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-blue" cx="84%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#3186FF"/>
+      <stop offset="55%" stop-color="#4285F4" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <!-- 3D acrylic thickness base -->
-  <rect x="10" y="14" width="108" height="108" rx="30" fill="#bac9ee"/>
-  <!-- Main charm body -->
-  <rect x="10" y="9" width="108" height="108" rx="30" fill="url(#gem-base)"/>
-  <rect x="12" y="11" width="104" height="104" rx="28" fill="none" stroke="#ffffff" stroke-width="2.4"/>
-  <!-- Subtle ambient halo -->
-  <circle cx="64" cy="63" r="36" fill="url(#gem-star)" opacity="0.12"/>
-  <!-- Iconic 4-point Gemini sparkle -->
-  <path d="M64 25C65.4 45.2 79.8 61.6 102 63C79.8 64.4 65.4 80.8 64 101C62.6 80.8 48.2 64.4 26 63C48.2 61.6 62.6 45.2 64 25Z" fill="url(#gem-star)"/>
-  <!-- Small companion accent star -->
-  <path d="M93 30C93.5 34.4 96.6 37.5 101 38C96.6 38.5 93.5 41.6 93 46C92.5 41.6 89.4 38.5 85 38C89.4 37.5 92.5 34.4 93 30Z" fill="#4e86f7" opacity="0.72"/>
-  <!-- Gloss highlight -->
-  <path d="M40 11h48c15.5 0 28 12.5 28 28v9C92 59 54 62 12 50V39c0-15.5 12.5-28 28-28Z" fill="url(#gem-gloss)"/>
+  <!-- Official Google Gemini App Icon -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="#FFFFFF"/>
+  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="27.25" fill="none" stroke="#141413" stroke-opacity="0.08" stroke-width="1.5"/>
+  <g clip-path="url(#gem-star-clip)">
+    <rect x="18" y="18" width="92" height="92" fill="#4285F4"/>
+    <rect x="18" y="18" width="92" height="92" fill="url(#g-green)"/>
+    <rect x="18" y="18" width="92" height="92" fill="url(#g-red)"/>
+    <rect x="18" y="18" width="92" height="92" fill="url(#g-yellow)"/>
+    <rect x="18" y="18" width="92" height="92" fill="url(#g-blue)"/>
+  </g>
 </svg>
