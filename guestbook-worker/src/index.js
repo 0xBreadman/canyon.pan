@@ -1,11 +1,27 @@
 const ALLOWED_TAGS = new Set(['hi', 'collab', 'ai', 'wander']);
 const ALLOWED_TINTS = new Set(['cream', 'sage', 'sky', 'peach']);
+const ALLOWED_AVATARS = new Set(['🍞', '🐱', '🎬', '✨', '☕', '🎧']);
 const MAX_BODY_BYTES = 4096;
 const MAX_MESSAGES_RETURNED = 80;
+const MAX_CHAT_RETURNED = 120;
 const RATE_LIMIT_WINDOW_MINUTES = 10;
 const RATE_LIMIT_MAX_POSTS = 3;
+const CHAT_RATE_WINDOW_MINUTES = 2;
+const CHAT_RATE_MAX_POSTS = 10;
 const MEDIA_BASE = 'https://github.com/0xBreadman/canyon.pan/releases/download/media-v1/';
 const PASSCODE_COOKIE = 'cp_access';
+
+function getBeijingDayInfo(now = new Date()) {
+  const cstMs = now.getTime() + 8 * 3600_000;
+  const cstDate = new Date(cstMs);
+  const y = cstDate.getUTCFullYear();
+  const m = String(cstDate.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(cstDate.getUTCDate()).padStart(2, '0');
+  const dayKey = `${y}-${m}-${d}`;
+  // Next Beijing midnight in UTC ms
+  const nextMidnightUtcMs = Date.UTC(y, cstDate.getUTCMonth(), cstDate.getUTCDate() + 1) - 8 * 3600_000;
+  return { dayKey, resetAt: new Date(nextMidnightUtcMs).toISOString() };
+}
 
 const SECURITY_HEADERS = {
   'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet',
@@ -271,6 +287,86 @@ export default {
 
       if (url.pathname === '/health' && request.method === 'GET') {
         return jsonResponse({ ok: true, service: 'canyon-guestbook', domain: url.hostname }, { origin });
+      }
+
+      // Privacy-first visitor counter (session-deduped on client, zero cookies/analytics)
+      if (url.pathname === '/api/visit' && (request.method === 'GET' || request.method === 'POST')) {
+        if (request.method === 'POST') {
+          if (request.headers.get('Origin') && !origin) {
+            return jsonResponse({ error: 'ORIGIN_NOT_ALLOWED' }, { status: 403 });
+          }
+          await env.DB.prepare(
+            `INSERT INTO site_stats (key, value) VALUES ('visits', 1)
+             ON CONFLICT(key) DO UPDATE SET value = value + 1`
+          ).run();
+        }
+        const row = await env.DB.prepare(`SELECT value FROM site_stats WHERE key = 'visits'`).first();
+        return jsonResponse({ visits: Number(row?.value || 1) }, { origin });
+      }
+
+      // Daily-resetting ephemeral chatroom (resets at 00:00 Beijing Time / UTC+8)
+      if (url.pathname === '/api/chat' && request.method === 'GET') {
+        const { dayKey, resetAt } = getBeijingDayInfo();
+        await env.DB.prepare(`DELETE FROM chat_messages WHERE day_key < ?`).bind(dayKey).run();
+        const { results } = await env.DB.prepare(
+          `SELECT id, nick, avatar, content, created_at
+           FROM chat_messages
+           WHERE day_key = ?
+           ORDER BY created_at DESC
+           LIMIT ?`
+        ).bind(dayKey, MAX_CHAT_RETURNED).all();
+        const messages = [...results].reverse();
+        return jsonResponse({ day_key: dayKey, reset_at: resetAt, messages }, { origin });
+      }
+
+      if (url.pathname === '/api/chat' && request.method === 'POST') {
+        if (request.headers.get('Origin') && !origin) {
+          return jsonResponse({ error: 'ORIGIN_NOT_ALLOWED' }, { status: 403 });
+        }
+        const parsed = await readBoundedJson(request);
+        if (parsed.error) {
+          return jsonResponse({ error: parsed.error }, { status: parsed.status, origin });
+        }
+        const payload = parsed.data || {};
+        if (typeof payload.trap === 'string' && payload.trap.trim().length > 0) {
+          return jsonResponse({ ok: true }, { status: 201, origin });
+        }
+
+        const nick = cleanText(payload.nick, 18);
+        const content = cleanText(payload.content, 240);
+        const avatar = ALLOWED_AVATARS.has(payload.avatar) ? payload.avatar : '🍞';
+        if (nick.length < 1) {
+          return jsonResponse({ error: 'NICK_REQUIRED' }, { status: 400, origin });
+        }
+        if (content.length < 1) {
+          return jsonResponse({ error: 'CONTENT_REQUIRED' }, { status: 400, origin });
+        }
+
+        const clientIp = request.headers.get('CF-Connecting-IP') || 'unknown';
+        const ipHash = await sha256Hex(`${clientIp}:${env.IP_SALT || 'canyon-guestbook'}`);
+        const windowStart = new Date(Date.now() - CHAT_RATE_WINDOW_MINUTES * 60_000).toISOString();
+        const rateRow = await env.DB.prepare(
+          `SELECT COUNT(*) AS recent_count FROM chat_messages WHERE ip_hash = ? AND created_at >= ?`
+        ).bind(ipHash, windowStart).first();
+        if ((rateRow?.recent_count || 0) >= CHAT_RATE_MAX_POSTS) {
+          return jsonResponse({ error: 'RATE_LIMITED' }, { status: 429, origin });
+        }
+
+        const { dayKey, resetAt } = getBeijingDayInfo();
+        const id = crypto.randomUUID();
+        const createdAt = new Date().toISOString();
+        await env.DB.prepare(`DELETE FROM chat_messages WHERE day_key < ?`).bind(dayKey).run();
+        await env.DB.prepare(
+          `INSERT INTO chat_messages (id, day_key, nick, avatar, content, ip_hash, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`
+        ).bind(id, dayKey, nick, avatar, content, ipHash, createdAt).run();
+
+        console.log(JSON.stringify({ event: 'chat_created', dayKey, id }));
+        return jsonResponse({
+          day_key: dayKey,
+          reset_at: resetAt,
+          message: { id, nick, avatar, content, created_at: createdAt },
+        }, { status: 201, origin });
       }
 
       // Edge-cached anti-hotlink video proxy for all 34 archive videos

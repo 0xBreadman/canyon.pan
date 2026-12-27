@@ -17,6 +17,29 @@ CREATE INDEX IF NOT EXISTS idx_messages_feed
 CREATE INDEX IF NOT EXISTS idx_messages_rate
   ON messages (ip_hash, created_at DESC);
 
+CREATE TABLE IF NOT EXISTS site_stats (
+  key TEXT PRIMARY KEY,
+  value INTEGER NOT NULL DEFAULT 0
+);
+
+INSERT OR IGNORE INTO site_stats (key, value) VALUES ('visits', 1);
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+  id TEXT PRIMARY KEY,
+  day_key TEXT NOT NULL,
+  nick TEXT NOT NULL,
+  avatar TEXT NOT NULL DEFAULT '🍞',
+  content TEXT NOT NULL,
+  ip_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_chat_day
+  ON chat_messages (day_key, created_at ASC);
+
+CREATE INDEX IF NOT EXISTS idx_chat_rate
+  ON chat_messages (ip_hash, created_at DESC);
+
 INSERT OR IGNORE INTO messages (id, author, content, tag, tint, pinned, hidden, ip_hash, created_at)
 VALUES (
   'welcome-canyon-001',

@@ -1,4 +1,6 @@
 // These renderers and their content are loaded only after a visitor leaves Home.
+import { renderRadialSandboxMarkup, mountRadialSandbox } from './radial-sandbox.js?v=5.7';
+
 export function renderView(main, route, data, layout, projectFilter) {
   const { tr, asset, portrait, linkedin, feishu, external, heading, actions, footer, qr, doodles } = layout;
 
@@ -91,10 +93,13 @@ export function renderView(main, route, data, layout, projectFilter) {
         </div>
         <dl class="project-metrics">${project.metrics.map(([value, label]) =>
           `<div><dt>${tr(...label)}</dt><dd>${tr(...value)}</dd></div>`).join('')}</dl>
+        ${project.index === '04' ? renderRadialSandboxMarkup(tr, asset) : ''}
         ${renderShots(project)}
         ${project.anonymized ? `<p class="anonymized">${tr('Anonymized demo data', '界面数据已脱敏')}</p>` : ''}
       </article>`).join('')}</div>
       ${footer()}</div>`;
+    const cleanupSandbox = mountRadialSandbox(main, tr);
+    return { disconnect: cleanupSandbox };
   }
 
   const filmFormats = [

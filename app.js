@@ -1,4 +1,5 @@
-import { toastie, doodles, chain, desk } from './doodles.js?v=5.6';
+import { toastie, doodles, chain, desk } from './doodles.js?v=5.7';
+import { initCompanion, cycleCompanionMode, getCompanionMode, toggleSound, isSoundOn, playCue } from './companion.js?v=5.7';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -14,7 +15,7 @@ const email = 'py1844636897@foxmail.com';
 const github = 'https://github.com/0xBreadman';
 const linkedin = 'https://www.linkedin.com/in/%E8%B0%95-%E6%BD%98-9457b4424/';
 const feishu = 'https://ocnl33werhxq.feishu.cn/wiki/GxyDwFQociugZnkuvFMcCeRlnse';
-const resume = './assets/resume/Canyon-Pan-CV.pdf?v=5.6';
+const resume = './assets/resume/Canyon-Pan-CV.pdf?v=5.7';
 const portrait = './assets/profile/yu-pan-portrait.webp';
 const tr = (en, zh) => root.lang === 'en' ? en : zh;
 const asset = (file) => './assets/' + file;
@@ -29,6 +30,9 @@ const icons = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   moon: '<path d="M20.7 13.5A8.9 8.9 0 0 1 10.5 3.3 9 9 0 1 0 20.7 13.5Z"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  pet: '<path d="M6 10 4.5 5l4.8 2.4a8.2 8.2 0 0 1 5.4 0L19.5 5 18 10a7 7 0 0 1 1.5 4.3c0 3.7-3.4 6.2-7.5 6.2s-7.5-2.5-7.5-6.2A7 7 0 0 1 6 10Z"/><circle cx="9.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14" r=".9" fill="currentColor" stroke="none"/>',
+  soundOn: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',
+  soundOff: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m21 9-6 6m0-6 6 6"/>',
 };
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
 
@@ -48,7 +52,34 @@ const aliases = {
   'site-cases': 'works/websites', films: 'works/films', archive: 'works/films',
   contact: 'about/contact', experience: 'about/experience',
   board: 'guestbook', notes: 'guestbook', messages: 'guestbook',
+  chat: 'guestbook/chat', lounge: 'guestbook/chat',
 };
+const nowNotes = [
+  ['Guangzhou · Tinkering with AI video replication tools & personal workflows', '广州 · 最近在折腾 AI 视频复刻工作流和顺手的桌面小工具'],
+  ['Just moved home to canyonpan.com—and adopted a tiny cursor-chasing studio cat', '刚把个人小站迁到 canyonpan.com，顺手在网页里养了只追鼠标的小猫'],
+  ['Weekend mood: exhibitions, natural window light, and good community coffee', '周末计划：找家好喝的社区咖啡馆，逛展拍光影'],
+  ['Drop into Today’s Lounge—every message resets cleanly at midnight (00:00 CST)', '欢迎去「今日聊天室」随便唠两句，每天北京时间零点自动清零'],
+];
+let nowIndex = 0;
+let visitCount = null;
+const visitApiBase = /(^|\.)canyonpan\.com$/i.test(location.hostname) ? '' : 'https://canyonpan.com';
+async function syncVisitCount() {
+  const key = 'canyon-visit-counted-v1';
+  let already = false;
+  try { already = Boolean(sessionStorage.getItem(key)); } catch {}
+  try {
+    const res = await fetch(`${visitApiBase}/api/visit`, { method: already ? 'GET' : 'POST' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (typeof data.visits === 'number') {
+      visitCount = data.visits;
+      try { sessionStorage.setItem(key, '1'); } catch {}
+      document.querySelectorAll('[data-visit-count]').forEach((el) => {
+        el.textContent = tr(`Guangzhou · Visitor #${visitCount}`, `广州 · 你是第 ${visitCount} 位来串门的朋友`);
+      });
+    }
+  } catch {}
+}
 const charms = [
   ['bread', 'doodles/bread-charm.webp', '#about/experience', ['Canyon', '个人履历'], ['Experience', '查看履历']],
   ['gpt', 'charms/gpt-charm.svg?v=5.3', '#projects', ['ChatGPT', 'ChatGPT'], ['Projects & AI', '项目与落地']],
@@ -134,11 +165,33 @@ function updateThemeButtons() {
     button.title = themeLabel();
     button.setAttribute('aria-label', themeLabel());
   });
+  const petMode = getCompanionMode();
+  const petTitle = petMode === 'cat'
+    ? tr('Cursor pet: Cat (click to switch to Toast)', '鼠标小宠：小猫（点击切换小吐司）')
+    : petMode === 'toast'
+      ? tr('Cursor pet: Toast (click to turn off)', '鼠标小宠：小吐司（点击关闭）')
+      : tr('Cursor pet: Off (click to summon Cat)', '鼠标小宠：已关闭（点击召唤小猫）');
+  document.querySelectorAll('[data-pet-toggle]').forEach((button) => {
+    button.innerHTML = icon('pet');
+    button.title = petTitle;
+    button.setAttribute('aria-label', petTitle);
+    button.classList.toggle('is-active', petMode !== 'off');
+  });
+  const soundOn = isSoundOn();
+  const soundTitle = soundOn ? tr('Micro-sounds: On', '轻交互音效：已开启') : tr('Micro-sounds: Off', '轻交互音效：已静音');
+  document.querySelectorAll('[data-sound-toggle]').forEach((button) => {
+    button.innerHTML = icon(soundOn ? 'soundOn' : 'soundOff');
+    button.title = soundTitle;
+    button.setAttribute('aria-label', soundTitle);
+    button.classList.toggle('is-active', soundOn);
+  });
 }
 function controls(compact = false) {
   const theme = '<button class="icon-button" type="button" data-theme-toggle></button>';
+  const pet = '<button class="icon-button pet-toggle-btn" type="button" data-pet-toggle></button>';
+  const sound = '<button class="icon-button sound-toggle-btn" type="button" data-sound-toggle></button>';
   const language = `<button class="language-button" type="button" data-language lang="${tr('zh-CN', 'en')}" aria-label="${tr('Switch to Chinese', 'Switch to English')}">${tr('中文', 'EN')}</button>`;
-  return compact ? language + theme : theme + language;
+  return compact ? language + theme : theme + pet + sound + language;
 }
 function renderShell(active) {
   document.querySelector('.skip-link').textContent = tr('Skip to content', '跳到正文');
@@ -152,7 +205,10 @@ function actions(closing = false) {
   return `<div class="actions">${emailLink(closing ? 'Email' : tr('Copy Email', '复制邮箱'))}${closing ? wechatButton(tr('WeChat', '微信')) : ''}${pdf(closing ? tr('Résumé', '简历 PDF') : tr('Résumé PDF', '简历 PDF'))}${external(feishu, tr('Feishu CV', '飞书简历'))}<a href="#guestbook">${tr('Guestbook', '留言板')}</a></div>`;
 }
 function footer() {
-  return `<footer class="page-footer"><span>© 2026 Canyon Pan</span><button type="button" data-top>${tr('Back to top', '回到顶部')}</button></footer>`;
+  const visitText = visitCount
+    ? tr(`Guangzhou · Visitor #${visitCount}`, `广州 · 你是第 ${visitCount} 位来串门的朋友`)
+    : tr('Guangzhou · Personal studio', '广州 · 个人小站');
+  return `<footer class="page-footer"><span>© 2026 Canyon Pan</span><span class="visitor-pill"><i aria-hidden="true"></i><em data-visit-count>${visitText}</em></span><button type="button" data-top>${tr('Back to top', '回到顶部')}</button></footer>`;
 }
 function heading(title, subtitle, kicker = '', doodleKey = '') {
   const doodle = doodleKey && doodles[doodleKey] ? `<span class="heading-doodle" aria-hidden="true">${doodles[doodleKey]}</span>` : '';
@@ -191,7 +247,15 @@ function renderHome() {
         </div>`).join('')}
     </div>
     <div class="wordmark">
-      <h1 id="wordmark-title" tabindex="-1" aria-label="canyon">can${toastie}yon</h1>
+      <h1 id="wordmark-title" tabindex="-1" aria-label="canyon">can<button type="button" class="toastie-btn" data-toastie-pop aria-expanded="false" aria-label="${tr('Tap toast for current studio status', '点一下吐司看看此刻状态')}">${toastie}</button>yon</h1>
+      <div class="now-popover" data-now-popover hidden>
+        <span class="now-kicker hand">${tr('right now', '此刻状态')}</span>
+        <p data-now-text>${tr(...nowNotes[nowIndex])}</p>
+        <div class="now-foot">
+          <a href="#guestbook/chat">${tr('Join today’s lounge', '进今日聊天室聊聊')}</a>
+          <button type="button" data-now-next>${tr('Another note', '换一条')}</button>
+        </div>
+      </div>
       <p>${tr(
         `turning brand ideas into films that move ${doodles.film},<br>AI workflows that scale ${doodles.sparkle}, and tools teams actually use ${doodles.bread}`,
         `把想法做成看得见的影像 ${doodles.film}、<br>跑得起来的 AI 工作流 ${doodles.sparkle}，和团队爱用的工具 ${doodles.bread}`
@@ -256,7 +320,15 @@ function renderHome() {
   };
 
   keychain.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') setSpread(true);
+    if (event.pointerType === 'mouse') {
+      setSpread(true);
+      playCue('clack');
+    }
+  });
+  keychain.querySelectorAll('.charm').forEach((charm) => {
+    charm.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') playCue('clack');
+    });
   });
   keychain.addEventListener('pointerleave', (event) => {
     if (event.pointerType === 'mouse') setSpread(false);
@@ -267,9 +339,15 @@ function renderHome() {
   studio.onpointermove = (event) => {
     if (reducedMotion.matches || event.pointerType !== 'mouse') return;
     const bounds = studio.getBoundingClientRect();
-    studio.style.setProperty('--sway', `${(event.clientX - bounds.left - bounds.width / 2) / bounds.width * 3.2}deg`);
+    const nx = (event.clientX - bounds.left - bounds.width / 2) / bounds.width;
+    const ny = (event.clientY - bounds.top - bounds.height / 2) / bounds.height;
+    studio.style.setProperty('--sway', `${(nx * 5.2).toFixed(2)}deg`);
+    studio.style.setProperty('--tilt-y', `${(ny * 4).toFixed(2)}px`);
   };
-  studio.onpointerleave = () => studio.style.removeProperty('--sway');
+  studio.onpointerleave = () => {
+    studio.style.removeProperty('--sway');
+    studio.style.removeProperty('--tilt-y');
+  };
 }
 
 function updatePause(strip) {
@@ -302,8 +380,8 @@ function locationRoute() {
   if (path === 'about' || path === 'about/contact' || path === 'about/experience') {
     return { page: 'about', view: 'about', path, target: path.split('/')[1] };
   }
-  if (path === 'guestbook') {
-    return { page: 'guestbook', view: 'guestbook', path };
+  if (path === 'guestbook' || path === 'guestbook/chat') {
+    return { page: 'guestbook', view: 'guestbook', path, tab: path === 'guestbook/chat' ? 'chat' : 'board' };
   }
   return { page: 'home', view: 'home', path: 'home' };
 }
@@ -323,11 +401,11 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     let data;
     let guestbookMod;
     if (route.page === 'guestbook') {
-      guestbookMod = await import('./guestbook.js?v=5.6');
+      guestbookMod = await import('./guestbook.js?v=5.7');
     } else if (route.page !== 'home') {
       [views, data] = await Promise.all([
-        import('./views.js?v=5.6'),
-        filmView ? import('./films.js?v=5.6') : import('./data.js?v=5.6'),
+        import('./views.js?v=5.7'),
+        filmView ? import('./films.js?v=5.7') : import('./data.js?v=5.7'),
       ]);
     }
     if (version !== routeVersion) return;
@@ -342,7 +420,7 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     main.dataset.view = route.view;
     const layout = { tr, asset, portrait, linkedin, feishu, external, heading, actions, footer, qr, doodles };
     if (guestbookMod) {
-      viewObserver = guestbookMod.renderGuestbook(main, layout);
+      viewObserver = guestbookMod.renderGuestbook(main, layout, route.tab);
     } else if (!views) {
       renderHome();
     } else {
@@ -435,6 +513,25 @@ document.addEventListener('click', (event) => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     save('canyon-theme', root.dataset.theme);
     updateThemeButtons();
+  } else if (control.hasAttribute('data-pet-toggle')) {
+    cycleCompanionMode();
+    updateThemeButtons();
+  } else if (control.hasAttribute('data-sound-toggle')) {
+    toggleSound();
+    updateThemeButtons();
+  } else if (control.hasAttribute('data-toastie-pop')) {
+    const pop = main.querySelector('[data-now-popover]');
+    if (pop) {
+      const opening = pop.hidden;
+      pop.hidden = !opening;
+      control.setAttribute('aria-expanded', String(opening));
+      if (opening) playCue('chime');
+    }
+  } else if (control.hasAttribute('data-now-next')) {
+    nowIndex = (nowIndex + 1) % nowNotes.length;
+    const txt = main.querySelector('[data-now-text]');
+    if (txt) txt.textContent = tr(...nowNotes[nowIndex]);
+    playCue('tick');
   } else if (control.hasAttribute('data-language')) {
     root.lang = tr('zh-CN', 'en');
     save('canyon-language', tr('en', 'zh'));
@@ -472,4 +569,6 @@ document.addEventListener('click', (event) => {
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.addEventListener('hashchange', () => render());
+initCompanion();
+syncVisitCount();
 render();
