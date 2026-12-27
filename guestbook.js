@@ -112,7 +112,9 @@ export function renderGuestbook(main, layout) {
       tr(
         'A pinboard for friends dropping by, collaborators, and anyone who wants to say hi—no login required.',
         '给路过的朋友、同行或想聊合作的人留一块便签墙——不用登录，想到什么就贴一张。'
-      )
+      ),
+      tr('leave a little note', '欢迎来串门'),
+      'bread'
     )}
     <div class="gb-layout">
       <form class="gb-composer" novalidate>

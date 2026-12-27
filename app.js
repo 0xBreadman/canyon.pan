@@ -1,4 +1,4 @@
-import { toastie, doodles, chain, desk } from './doodles.js?v=4.9';
+import { toastie, doodles, chain, desk } from './doodles.js?v=5.0';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -151,8 +151,10 @@ function actions(closing = false) {
 function footer() {
   return `<footer class="page-footer"><span>© 2026 Canyon Pan</span><button type="button" data-top>${tr('Back to top', '回到顶部')}</button></footer>`;
 }
-function heading(title, subtitle) {
-  return `<header class="page-heading"><h1 tabindex="-1">${title}</h1><p>${subtitle}</p></header>`;
+function heading(title, subtitle, kicker = '', doodleKey = '') {
+  const doodle = doodleKey && doodles[doodleKey] ? `<span class="heading-doodle" aria-hidden="true">${doodles[doodleKey]}</span>` : '';
+  const kickerHtml = kicker ? `<p class="page-kicker"><span class="hand">${kicker}</span>${doodle}</p>` : '';
+  return `<header class="page-heading">${kickerHtml}<h1 tabindex="-1">${title}</h1><p>${subtitle}</p></header>`;
 }
 
 function renderHome() {
@@ -318,11 +320,11 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     let data;
     let guestbookMod;
     if (route.page === 'guestbook') {
-      guestbookMod = await import('./guestbook.js?v=4.9');
+      guestbookMod = await import('./guestbook.js?v=5.0');
     } else if (route.page !== 'home') {
       [views, data] = await Promise.all([
-        import('./views.js?v=4.9'),
-        filmView ? import('./films.js?v=4.9') : import('./data.js?v=4.9'),
+        import('./views.js?v=5.0'),
+        filmView ? import('./films.js?v=5.0') : import('./data.js?v=5.0'),
       ]);
     }
     if (version !== routeVersion) return;
@@ -335,7 +337,7 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     });
     renderShell(route.page);
     main.dataset.view = route.view;
-    const layout = { tr, asset, portrait, linkedin, external, heading, actions, footer, qr };
+    const layout = { tr, asset, portrait, linkedin, external, heading, actions, footer, qr, doodles };
     if (guestbookMod) {
       viewObserver = guestbookMod.renderGuestbook(main, layout);
     } else if (!views) {

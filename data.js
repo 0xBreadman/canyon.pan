@@ -116,10 +116,11 @@ export const projects = [
   {
     index: "04",
     category: "ai-tools",
+    shotLayout: "bento-app",
     company: ["Prompt Dock · Self-built macOS AI workflow tool", "Prompt Dock · 自建 macOS AI 提示词工具"],
     headline: ["Compressing a long AI workflow into one gesture.", "把冗长的 AI 工作流压缩成一个手势。"],
     role: ["Product strategy · Material Design 3 UX · Multi-panel workflow · SwiftUI build", "产品策略 · Material Design 3 交互设计 · 多面板工作流 · AI 辅助原生开发"],
-    summary: ["Designed and built a local-first macOS prompt launcher for frequent work across text, image and video AI models—crafted with Google Material Design 3 tonal surfaces across five coordinated panels: floating HUD, radial gesture dial, edge shelf, library editor, and work presets.", "为高频切换文本、图像与视频 AI 工具的日常场景，自建本地优先 macOS 提示词效率工具，并按 Google Material Design 3 规范重构全部 5 大核心面板（悬浮面板、手势转盘、边缘快捷栏、Prompt 资料库与工作预设），把冗长的提示词复用压缩成一个手势。"],
+    summary: ["Designed and built a local-first macOS prompt launcher for frequent work across text, image and video AI models—crafted with Google Material Design 3 Expressive depth, gradients and glass elevation across five coordinated panels: library editor, work presets, floating HUD, radial gesture dial, and screen-edge shelf.", "为高频切换文本、图像与视频 AI 工具的日常场景，自建本地优先 macOS 提示词效率工具，并按 Google Material Design 3 Expressive 规范重构全部 5 大核心面板（资料库编辑器、工作预设、悬浮面板、手势转盘与屏幕边缘栏），兼顾原生光影层次与单手势极速调用。"],
     bullets: [
       ["Built three speed tiers for prompt recall: an always-on-top search panel, a hold-and-flick radial gesture dial, and an auto-hiding screen-edge shelf.", "打造三档调用速度：始终置顶悬浮搜索面板、单键按住滑选的手势转盘、以及触碰屏幕边缘自动滑出的快捷栏。"],
       ["Separated full prompt editing from daily quick surfaces via scene-based work presets, model compatibility badges, and local JSON snapshot backups.", "后台资料库与前台工作预设解耦：支持长 Prompt 结构化编辑、多模型标识与本地快照备份，一键切换不同业务阶段。"],
@@ -136,10 +137,22 @@ export const projects = [
     ],
     shots: [
       [
+        "prompt-dock/live-editor.jpg",
+        ["Prompt library & editor", "Prompt 资料库与编辑器"],
+        1500,
+        932,
+      ],
+      [
+        "prompt-dock/live-presets.jpg",
+        ["Work presets & surface mapping", "工作预设与多面板配置"],
+        1500,
+        932,
+      ],
+      [
         "prompt-dock/live-panel.jpg",
         ["Floating panel", "悬浮面板"],
         900,
-        1302,
+        1316,
       ],
       [
         "prompt-dock/live-radial.jpg",
@@ -151,19 +164,7 @@ export const projects = [
         "prompt-dock/live-edge.jpg",
         ["Screen edge shelf", "屏幕边缘快捷栏"],
         1400,
-        940,
-      ],
-      [
-        "prompt-dock/live-editor.jpg",
-        ["Prompt library & editor", "Prompt 资料库与编辑器"],
-        1500,
-        916,
-      ],
-      [
-        "prompt-dock/live-presets.jpg",
-        ["Work presets & surface mapping", "工作预设与多面板配置"],
-        1500,
-        916,
+        934,
       ],
     ],
   },
@@ -174,7 +175,7 @@ export const projects = [
     company: ["FaceVeil Studio · Self-built AI video replication desktop tool", "FaceVeil Studio · 自建本地视频复刻工作台"],
     headline: ["Preparing reference footage for AI video replication—locally, in batch, with zero cloud upload.", "本地批量完成人脸柔化、深度图生成与字幕擦除，为 AI 视频复刻提速。"],
     role: ["Workflow architecture · Material Design 3 desktop UI · Python / PySide6 · Local AI pipeline", "复刻工作流设计 · Material Design 3 桌面端 · Python / PySide6 · 本地 AI 管线"],
-    summary: ["Built a local-first PySide6 desktop studio for batch video-replication prep—redesigned to Google Material Design 3 tonal standards, unifying hair-safe face softening, Depth Anything V2 depth-map video rendering, ProPainter subtitle erasure, and social media video capture inside one clean workspace.", "针对跨境视频复刻流程中“人脸去敏、提深度图、擦原字幕需要频繁切换工具”的痛点，整合本地 AI 推理管线并按 Google Material Design 3 规范重构桌面工作台，一站式完成批量视频预处理。"],
+    summary: ["Built a local-first PySide6 desktop studio for batch video-replication prep—redesigned to tactile Material Design 3 Expressive standards, unifying hair-safe face softening, real Depth Anything V2 depth-map video rendering, ProPainter subtitle erasure, and social media video capture inside one studio workspace.", "针对跨境视频复刻流程中“人脸去敏、提深度图、擦原字幕需要频繁切换工具”的痛点，整合本地 AI 推理管线并按 Google Material Design 3 Expressive 规范重构桌面工作台，一站式完成批量视频预处理。"],
     bullets: [
       ["Integrated hair-safe face anonymization (MediaPipe + hair segmentation) with interactive multi-region canvas masks, preserving hairline and hair texture while softening faces.", "集成人脸追踪与发丝分割保护管线，支持画布交互式多区域拖拽框选，在柔化面部的同时完整保留发际线与头发质感。"],
       ["Unified Depth Anything V2 depth-map rendering, ProPainter natural subtitle erasure and social video acquisition with local CUDA / DirectML / CPU batch execution.", "在同一工作台内打通 Depth Anything V2 深度图视频、ProPainter 字幕无痕擦除及社媒原片拉取，支持本地离线批量队列处理。"],
@@ -194,19 +195,19 @@ export const projects = [
         "faceveil/faceveil-face.jpg",
         ["Face softening & region masks", "人脸柔化与多区域框选"],
         1400,
-        926,
+        916,
       ],
       [
         "faceveil/faceveil-depth.jpg",
         ["Depth Anything V2 depth video", "Depth Anything V2 深度图视频"],
         1400,
-        926,
+        916,
       ],
       [
         "faceveil/faceveil-download.jpg",
         ["Social capture & ProPainter erase", "社媒原片下载与 ProPainter 擦字幕"],
         1400,
-        926,
+        916,
       ],
     ],
   },
@@ -280,7 +281,7 @@ export const projects = [
   {
     index: "08",
     category: "brand",
-    shotLayout: "evidence",
+    shotLayout: "stack",
     company: ["Youmei · Bremod · Brand account 0-to-1 launch", "优美科技 Bremod · 品牌账号从 0 到 1"],
     headline: ["Turning product use into a participatory launch.", "把产品使用转化为用户参与。"],
     role: ["Campaign strategy · Script · Shooting · Editing", "活动策略 · 脚本 · 拍摄 · 剪辑"],

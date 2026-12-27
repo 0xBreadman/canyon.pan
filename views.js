@@ -1,13 +1,25 @@
 // These renderers and their content are loaded only after a visitor leaves Home.
 export function renderView(main, route, data, layout, projectFilter) {
-  const { tr, asset, portrait, linkedin, external, heading, actions, footer, qr } = layout;
+  const { tr, asset, portrait, linkedin, external, heading, actions, footer, qr, doodles } = layout;
 
   function imageMarkup(file, label, width, height) {
     return `<img src="${asset(file)}" alt="${label}" ${width ? `width="${width}" height="${height}"` : ''} loading="lazy" decoding="async">`;
   }
-  function shotMarkup([file, label, width, height]) {
+  function shotMarkup([file, label, width, height], idx = 0) {
+    const num = String(idx + 1).padStart(2, '0');
     return `<figure><button type="button" class="image-button" data-image="${asset(file)}" data-caption="${tr(...label)}">
-      ${imageMarkup(file, tr(...label), width, height)}</button><figcaption>${tr(...label)}</figcaption></figure>`;
+      ${imageMarkup(file, tr(...label), width, height)}</button><figcaption><span class="fig-num">${num}</span>${tr(...label)}</figcaption></figure>`;
+  }
+  function renderShots(project) {
+    if (!project.shots) return '';
+    if (project.shotLayout === 'bento-app' && project.shots.length === 5) {
+      return `<div class="project-shots project-shots--bento">
+        <div class="bento-row bento-row--top">${project.shots.slice(0, 2).map((s, i) => shotMarkup(s, i)).join('')}</div>
+        <div class="bento-row bento-row--tri">${project.shots.slice(2, 5).map((s, i) => shotMarkup(s, i + 2)).join('')}</div>
+      </div>`;
+    }
+    const cls = project.shotLayout ? ` project-shots--${project.shotLayout}` : '';
+    return `<div class="project-shots${cls}">${project.shots.map((s, i) => shotMarkup(s, i)).join('')}</div>`;
   }
 
   function renderProjects(projects, focus) {
@@ -28,7 +40,9 @@ export function renderView(main, route, data, layout, projectFilter) {
         tr(
           'From cross-border brand growth and AI content workflows to internal tools built for everyday bottlenecks.',
           '从出海品牌内容增长与 AI 生产工作流，到为业务痛点亲手落地的内部工具（按近期与含金量排序）。'
-        )
+        ),
+        tr('built & shipped', '亲手落地与实战'),
+        'sparkle'
       )}
       <div class="filters" aria-label="${tr('Filter projects', '筛选项目')}">${filters.map(([id, en, zh]) =>
         `<button type="button" data-filter="${id}" aria-pressed="${projectFilter === id}">${tr(en, zh)}</button>`).join('')}</div>
@@ -44,8 +58,7 @@ export function renderView(main, route, data, layout, projectFilter) {
         </div>
         <dl class="project-metrics">${project.metrics.map(([value, label]) =>
           `<div><dt>${tr(...label)}</dt><dd>${tr(...value)}</dd></div>`).join('')}</dl>
-        ${project.shots ? `<div class="project-shots ${project.shotLayout === 'evidence' ? 'project-shots--evidence' : ''}">
-          ${project.shots.map(shotMarkup).join('')}</div>` : ''}
+        ${renderShots(project)}
         ${project.anonymized ? `<p class="anonymized">${tr('Anonymized demo data', '界面数据已脱敏')}</p>` : ''}
       </article>`).join('')}</div>
       ${footer()}</div>`;
@@ -109,7 +122,12 @@ export function renderView(main, route, data, layout, projectFilter) {
       </section>`;
     }
     main.innerHTML = `<div class="page">
-      ${heading(tr('Works', '网站与影像'), tr('Independent site cases, brand commercials, and AI-driven motion.', '独立站网站案例、品牌影片与 AI 动态影像。'))}
+      ${heading(
+        tr('Works', '网站与影像'),
+        tr('Independent site cases, brand commercials, and AI-driven motion.', '独立站网站案例、品牌影片与 AI 动态影像。'),
+        tr('visual craft & motion', '视觉与影像作品'),
+        'film'
+      )}
       <nav class="segments" aria-label="${tr('Browse works', '浏览作品')}">${tabs.map(([id, label]) =>
         `<a href="#works/${id}" ${id === (films ? 'films' : 'websites') ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
       ${content}${footer()}</div>`;
@@ -121,8 +139,21 @@ export function renderView(main, route, data, layout, projectFilter) {
     main.innerHTML = `<div class="page">
       ${caseBack(false)}
       ${site.tag ? `<p class="site-tag">${tr(...site.tag)}</p>` : ''}
-      ${heading(tr(...site.title), tr(...site.summary))}
-      <div class="site-gallery">${site.shots.map(shotMarkup).join('')}</div>
+      ${heading(tr(...site.title), tr(...site.summary), tr('website case', '网站案例'), 'sparkle')}
+      <div class="site-gallery">${site.shots.map((s, i) => {
+        const [file, label, width, height] = s;
+        const isMobile = file.endsWith('mobile.webp');
+        const num = String(i + 1).padStart(2, '0');
+        return `<figure class="${isMobile ? 'site-shot--mobile' : 'site-shot--desktop'}">
+          <div class="site-bezel">
+            ${isMobile ? '' : '<div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span class="window-url">' + tr(...label) + '</span></div>'}
+            <button type="button" class="image-button" data-image="${asset(file)}" data-caption="${tr(...label)}">
+              ${imageMarkup(file, tr(...label), width, height)}
+            </button>
+          </div>
+          <figcaption><span class="fig-num">${num}</span>${tr(...label)} · ${tr('Click for full length', '点击查看完整长图')}</figcaption>
+        </figure>`;
+      }).join('')}</div>
       ${footer()}</div>`;
   }
   function renderFilmDetail({ portfolio, filmMeta, groupZh }, index, picked) {
@@ -167,7 +198,8 @@ export function renderView(main, route, data, layout, projectFilter) {
   function renderAbout(experience) {
     main.innerHTML = `<div class="page about-page">
       <section class="about-intro"><div class="about-photo"><img src="${portrait}" width="1122" height="1402" alt="${tr('Portrait of Canyon Pan', '潘谕的肖像')}" decoding="async"></div>
-        <div class="about-copy"><p class="eyebrow">${tr('Guangzhou, China · Content Lead · AI Content & Systems', '中国广州 · 内容负责人 / AI 内容与工具落地')}</p>
+        <div class="about-copy"><p class="page-kicker"><span class="hand">${tr('nice to meet you', '很高兴认识你')}</span><span class="heading-doodle" aria-hidden="true">${doodles?.coffee || ''}</span></p>
+        <p class="eyebrow">${tr('Guangzhou, China · Content Lead · AI Content & Systems', '中国广州 · 内容负责人 / AI 内容与工具落地')}</p>
         <h1 tabindex="-1">${tr('Hi, I’m Canyon.', '你好，我是潘谕。')}</h1>
         <p>${tr('I sit between brand storytelling, film production, and practical AI tooling. Over the past six years in cross-border DTC, I’ve built brand films and content systems—and whenever a workflow kept slowing the team down, I used AI coding to turn the fix into a real tool.', '我长期站在品牌内容、影像片场和 AI 落地之间。这六年多的出海品牌经历里，我带过拍摄团队、跑过从 0 到 1 的内容增长，也习惯把业务里反复卡住团队的痛点，结合 AI 编程直接做成每天能用的内部工具。')}</p>
         <p class="education">${tr('South China Normal University · Environmental Art / Visual Design', '华南师范大学 · 环境艺术 / 视觉设计')}</p>
