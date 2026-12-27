@@ -1,5 +1,5 @@
 // Guestbook pinboard (persistent D1) + Daily Ephemeral Chatroom (resets 00:00 Beijing Time)
-import { playCue } from './companion.js?v=5.8';
+import { playCue } from './companion.js?v=6.0';
 
 const isCustomHost = typeof location !== 'undefined' && /(^|\.)canyonpan\.com$/i.test(location.hostname);
 export const GUESTBOOK_API = isCustomHost ? '' : 'https://canyonpan.com';

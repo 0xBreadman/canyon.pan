@@ -946,12 +946,14 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .now-foot button:hover { color: var(--ink); border-color: var(--strong-border); }
 
-/* --- Procedural Canvas 2D Cursor Companion --- */
-.pet-canvas {
-  position: fixed; inset: 0; z-index: 90; pointer-events: none;
+/* --- oneko.js Classic Pixel Cat (MIT) --- */
+#oneko {
+  transform: scale(1.18);
+  transform-origin: center;
+  filter: drop-shadow(0 2px 3px rgba(20, 20, 19, .18));
 }
 @media (prefers-reduced-motion: reduce), (hover: none) {
-  .pet-canvas { display: none !important; }
+  #oneko { display: none !important; }
 }
 
 /* --- Prompt Dock Interactive Radial Gesture Sandbox --- */
