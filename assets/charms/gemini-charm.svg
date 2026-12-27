@@ -1,8 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
   <defs>
-    <!-- Official Google Gemini 4-color sparkle (Red top-left, Yellow left, Green bottom, Blue right) -->
+    <linearGradient id="gem-acrylic-bg" x1="14" y1="8" x2="114" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#F4F7FF"/>
+      <stop offset="100%" stop-color="#E5EDFF"/>
+    </linearGradient>
+    <linearGradient id="gem-gloss" x1="20" y1="9" x2="90" y2="72" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="52%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Official Google Gemini 4-color sparkle -->
     <clipPath id="gem-star-clip">
-      <path transform="translate(22 22) scale(3.5)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/>
+      <path transform="translate(24 22) scale(3.3333)" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/>
     </clipPath>
     <radialGradient id="g-red" cx="38%" cy="18%" r="48%">
       <stop offset="0%" stop-color="#EA4335"/>
@@ -25,14 +35,21 @@
       <stop offset="100%" stop-color="#4285F4" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <!-- Official Google Gemini App Icon -->
-  <rect x="8" y="8" width="112" height="112" rx="28" fill="#FFFFFF"/>
-  <rect x="8.75" y="8.75" width="110.5" height="110.5" rx="27.25" fill="none" stroke="#141413" stroke-opacity="0.08" stroke-width="1.5"/>
+  <!-- 3D translucent acrylic thickness base -->
+  <rect x="10" y="15" width="108" height="108" rx="30" fill="#BDCBEB"/>
+  <rect x="10" y="12.5" width="108" height="108" rx="30" fill="#D7E2F9"/>
+  <!-- Main acrylic charm body -->
+  <rect x="10" y="8" width="108" height="108" rx="30" fill="url(#gem-acrylic-bg)"/>
+  <rect x="11.5" y="9.5" width="105" height="105" rx="28.5" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+  <rect x="10.5" y="8.5" width="107" height="107" rx="29.5" fill="none" stroke="#141413" stroke-opacity="0.08" stroke-width="1"/>
+  <!-- Official 4-color Gemini spark -->
   <g clip-path="url(#gem-star-clip)">
-    <rect x="18" y="18" width="92" height="92" fill="#4285F4"/>
-    <rect x="18" y="18" width="92" height="92" fill="url(#g-green)"/>
-    <rect x="18" y="18" width="92" height="92" fill="url(#g-red)"/>
-    <rect x="18" y="18" width="92" height="92" fill="url(#g-yellow)"/>
-    <rect x="18" y="18" width="92" height="92" fill="url(#g-blue)"/>
+    <rect x="20" y="18" width="88" height="88" fill="#4285F4"/>
+    <rect x="20" y="18" width="88" height="88" fill="url(#g-green)"/>
+    <rect x="20" y="18" width="88" height="88" fill="url(#g-red)"/>
+    <rect x="20" y="18" width="88" height="88" fill="url(#g-yellow)"/>
+    <rect x="20" y="18" width="88" height="88" fill="url(#g-blue)"/>
   </g>
+  <!-- Acrylic surface gloss highlight -->
+  <path d="M40 10h48c15.5 0 28 12.5 28 28v9C92 58 54 61 12 49V38c0-15.5 12.5-28 28-28Z" fill="url(#gem-gloss)"/>
 </svg>
