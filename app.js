@@ -1,4 +1,4 @@
-import { toastie, doodles, chain, desk } from './doodles.js?v=5.2';
+import { toastie, doodles, chain, desk } from './doodles.js?v=5.3';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -13,7 +13,7 @@ const desktop = matchMedia('(min-width: 960px)');
 const email = 'py1844636897@foxmail.com';
 const github = 'https://github.com/0xBreadman';
 const linkedin = 'https://www.linkedin.com/in/%E8%B0%95-%E6%BD%98-9457b4424/';
-const resume = './assets/resume/Canyon-Pan-CV.pdf';
+const resume = './assets/resume/Canyon-Pan-CV.pdf?v=5.3';
 const portrait = './assets/profile/yu-pan-portrait.webp';
 const tr = (en, zh) => root.lang === 'en' ? en : zh;
 const asset = (file) => './assets/' + file;
@@ -49,11 +49,11 @@ const aliases = {
 };
 const charms = [
   ['bread', 'doodles/bread-charm.webp', '#about/experience', ['Canyon', '个人履历'], ['Experience', '查看履历']],
-  ['gpt', 'charms/gpt-charm.svg?v=5.2', '#projects', ['ChatGPT', 'ChatGPT'], ['Projects & AI', '项目与落地']],
+  ['gpt', 'charms/gpt-charm.svg?v=5.3', '#projects', ['ChatGPT', 'ChatGPT'], ['Projects & AI', '项目与落地']],
   ['sneaker', 'charms/sneaker-charm.png', '#works/websites', ['Footwear', '球鞋'], ['Website Cases', '网站案例']],
   ['wuhuang', 'charms/wuhuang-charm.png', '#works/films', ['Wuhuang IP', '吾皇联名'], ['Brand Films', '品牌影像']],
-  ['claude', 'charms/claude-charm.svg?v=5.2', '#projects', ['Claude', 'Claude'], ['Projects & AI', '项目与落地']],
-  ['gemini', 'charms/gemini-charm.svg?v=5.2', '#projects', ['Gemini', 'Gemini'], ['Projects & AI', '项目与落地']],
+  ['claude', 'charms/claude-charm.svg?v=5.3', '#projects', ['Claude', 'Claude'], ['Projects & AI', '项目与落地']],
+  ['gemini', 'charms/gemini-charm.svg?v=5.3', '#projects', ['Gemini', 'Gemini'], ['Projects & AI', '项目与落地']],
   ['jewelry', 'charms/jewelry-charm.png', '#works/websites', ['Jewelry', '首饰'], ['Website Cases', '网站案例']],
 ];
 const prints = [
@@ -73,8 +73,8 @@ const prints = [
 const shelfSystems = [
   ['#projects?focus=02', 'dashboards/influencer-overview.webp', 'radar.internal', ['Influencer Radar', '红人情报雷达'], ['6,000+ creators · 4 US search trends · Cloudflare D1', '6,000+ 达人档案 · 美区 4 源趋势 · Cloudflare D1']],
   ['#projects?focus=03', 'dashboards/shopify-overview.webp', 'ops.shopify.radar', ['Shopify Ops Radar', 'Shopify 经营预警台'], ['7 views · SKU heatmap · 1-click A4 morning brief', '7 大实战视图 · 规格库存热力 · 一键 A4 双语晨报']],
-  ['#projects?focus=04', 'prompt-dock/live-editor.jpg', 'Prompt Dock.app', ['Prompt Dock', 'Prompt Dock'], ['80%+ fewer prompt-recall clicks · 3 custom trigger speeds', '一按一拖减少 80%+ 跨模型提示词翻找动作 · 3 种自定义交互']],
-  ['#projects?focus=05', 'faceveil/faceveil-face.jpg', 'FaceVeil Studio', ['FaceVeil Studio', 'FaceVeil Studio'], ['Batch download, subtitle erase, face veil & depth maps', '批量拉片 · 去红人字幕 · 人脸防侵权脱敏 · 深度图动作复刻']],
+  ['#projects?focus=04', 'prompt-dock/live-editor-shelf.jpg?v=5.3', 'Prompt Dock.app', ['Prompt Dock', 'Prompt Dock'], ['80%+ fewer prompt-recall clicks · 3 custom trigger speeds', '一按一拖减少 80%+ 跨模型提示词翻找动作 · 3 种自定义交互']],
+  ['#projects?focus=05', 'faceveil/faceveil-face.jpg?v=5.3', 'FaceVeil Studio', ['FaceVeil Studio', 'FaceVeil Studio'], ['Batch download, subtitle erase, face veil & depth maps', '批量拉片 · 去红人字幕 · 人脸防侵权脱敏 · 深度图动作复刻']],
 ];
 const shelfSites = [
   ['#case/web-0', 'site-cases/jewelry-about.webp', 'adornyu / jewelry', ['Jewelry', '首饰'], ['Editorial storytelling & warm hierarchy', '品牌叙事节奏与温暖色彩秩序']],
@@ -320,11 +320,11 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     let data;
     let guestbookMod;
     if (route.page === 'guestbook') {
-      guestbookMod = await import('./guestbook.js?v=5.2');
+      guestbookMod = await import('./guestbook.js?v=5.3');
     } else if (route.page !== 'home') {
       [views, data] = await Promise.all([
-        import('./views.js?v=5.2'),
-        filmView ? import('./films.js?v=5.2') : import('./data.js?v=5.2'),
+        import('./views.js?v=5.3'),
+        filmView ? import('./films.js?v=5.3') : import('./data.js?v=5.3'),
       ]);
     }
     if (version !== routeVersion) return;

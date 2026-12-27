@@ -137,31 +137,31 @@ export const projects = [
     ],
     shots: [
       [
-        "prompt-dock/live-editor.jpg",
+        "prompt-dock/live-editor.jpg?v=5.3",
         ["Prompt library & editor", "Prompt 资料库与编辑器"],
         1500,
         932,
       ],
       [
-        "prompt-dock/live-presets.jpg",
+        "prompt-dock/live-presets.jpg?v=5.3",
         ["Work presets & surface mapping", "工作预设与多面板配置"],
         1500,
         932,
       ],
       [
-        "prompt-dock/live-panel.jpg",
+        "prompt-dock/live-panel.jpg?v=5.3",
         ["Floating panel", "悬浮面板"],
         900,
         1316,
       ],
       [
-        "prompt-dock/live-radial.jpg",
+        "prompt-dock/live-radial.jpg?v=5.3",
         ["Radial gesture menu", "手势转盘"],
         1400,
         984,
       ],
       [
-        "prompt-dock/live-edge.jpg",
+        "prompt-dock/live-edge.jpg?v=5.3",
         ["Screen edge shelf", "屏幕边缘快捷栏"],
         1400,
         934,
@@ -175,7 +175,7 @@ export const projects = [
     company: ["FaceVeil Studio · Built for cross-border AI video replication workflows", "FaceVeil Studio · 为跨境视频复刻痛点自建的本地批处理工作台"],
     headline: ["Every single feature exists to remove a real bottleneck in batch AI video replication.", "每个功能都直击视频复刻流水线的真实卡点：批量拉片、去字幕、脱敏防侵权、提深度、控时长。"],
     role: ["Workflow problem-solving · Material Design 3 desktop UI · Python / PySide6 · Local AI pipeline", "业务痛点拆解 · Material Design 3 桌面端 · Python / PySide6 · 本地 AI 管线"],
-    summary: ["Built directly out of our cross-border video replication workflow to replace five fragmented web tools and prevent portrait-rights risks. From batch multi-platform downloading and creator-subtitle erasure to hair-safe face anonymization, batch Depth Anything V2 motion extraction, and per-model duration control—every module solves an exact production pain point locally on-device.", "完全从团队日常批量复刻爆款视频的真实诉求出发，替代来回切换五六个网页工具的低效链路，一站式打通「多平台批量下载归档 → 擦除红人成片字幕 → 人脸追踪脱敏防版权纠纷 → 批量深度图复刻动作 → 精准时长规格控制」全流程。"],
+    summary: ["Built directly out of our cross-border video replication workflow to replace five fragmented web tools and prevent portrait-rights risks. From batch multi-platform downloading and creator-subtitle erasure to hair-safe face anonymization, batch Depth Anything V2 motion extraction, and per-model duration control—every module solves an exact production pain point locally on-device.", "完全从团队日常批量复刻爆款视频的真实诉求出发，替代来回切换五六个网页工具的低效链路，一站式打通「多平台批量下载归档 · 擦除红人成片字幕 · 人脸追踪脱敏防版权纠纷 · 批量深度图复刻动作 · 精准时长规格控制」全流程。"],
     bullets: [
       ["Batch multi-platform download & ProPainter subtitle erase: eliminates opening multiple web downloaders and manually renaming/sorting clips, while automatically erasing baked-in captions when creators don't return clean raw footage.", "批量多平台下载 + 智能去字幕：省去逐条打开网页下载器再手工分类命名的繁琐步骤；针对红人不返无字原片、社媒视频自带花字的常态，支持自动检测与 ProPainter 无痕擦除。"],
       ["Face tracking privacy veil + batch Depth Anything V2 + duration control: blurs faces while preserving hair so AI Agents never reuse real faces (avoiding portrait copyright disputes), batch-extracts depth maps to clone motion without identity, and trims clip duration/FPS to match each video model's max generation limit.", "人脸脱敏防侵权 + 批量深度图 + 时长控制：跟踪柔化人脸同时保留发丝，防止 AI Agent 沿用真人肖像引发版权纠纷；批量生成 Depth Anything V2 深度图只复刻动作不复制人脸；精准控秒数与帧率，一键对齐各大视频模型的最长生成时长。"],
@@ -192,19 +192,19 @@ export const projects = [
     ],
     shots: [
       [
-        "faceveil/faceveil-face.jpg",
+        "faceveil/faceveil-face.jpg?v=5.3",
         ["Face tracking veil & hair guard", "人脸追踪柔化（防肖像侵权 · 保留发丝）"],
         1400,
         916,
       ],
       [
-        "faceveil/faceveil-depth.jpg",
+        "faceveil/faceveil-depth.jpg?v=5.3",
         ["Batch Depth Anything V2 motion map", "批量 Depth Anything V2 深度图（复刻动作不留人脸）"],
         1400,
         916,
       ],
       [
-        "faceveil/faceveil-download.jpg",
+        "faceveil/faceveil-download.jpg?v=5.3",
         ["Multi-platform capture & subtitle erase", "多平台批量拉片与 ProPainter 擦字幕"],
         1400,
         916,
