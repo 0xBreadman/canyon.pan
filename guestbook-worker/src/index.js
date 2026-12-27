@@ -221,11 +221,11 @@ async function handleMediaProxy(request, filename) {
   }
 
   const outHeaders = new Headers();
-  for (const h of ['Content-Type', 'Content-Length', 'Content-Range', 'Accept-Ranges', 'ETag', 'Last-Modified']) {
+  for (const h of ['Content-Length', 'Content-Range', 'Accept-Ranges', 'ETag', 'Last-Modified']) {
     const v = upstream.headers.get(h);
     if (v) outHeaders.set(h, v);
   }
-  if (!outHeaders.has('Content-Type')) outHeaders.set('Content-Type', 'video/mp4');
+  outHeaders.set('Content-Type', 'video/mp4');
   outHeaders.set('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
   outHeaders.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
   outHeaders.set('X-Content-Type-Options', 'nosniff');
