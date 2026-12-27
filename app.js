@@ -1,4 +1,4 @@
-import { toastie, doodles, chain, desk } from './doodles.js?v=4.8';
+import { toastie, doodles, chain, desk } from './doodles.js?v=4.9';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -73,8 +73,8 @@ const prints = [
 const shelfSystems = [
   ['#projects?focus=02', 'dashboards/influencer-overview.webp', 'radar.internal', ['Influencer Radar', '红人情报雷达'], ['6,000+ creators · 4 US search trends · Cloudflare D1', '6,000+ 达人档案 · 美区 4 源趋势 · Cloudflare D1']],
   ['#projects?focus=03', 'dashboards/shopify-overview.webp', 'ops.shopify.radar', ['Shopify Ops Radar', 'Shopify 经营预警台'], ['7 views · SKU heatmap · 1-click A4 morning brief', '7 大实战视图 · 规格库存热力 · 一键 A4 双语晨报']],
-  ['#projects?focus=04', 'prompt-dock/live-presets.jpg', 'Prompt Dock.app', ['Prompt Dock', 'Prompt Dock'], ['Local-first macOS launcher · Pro Studio dark UI', '本地优先 macOS 提示词面板 · Pro Studio 暗色工作台']],
-  ['#projects?focus=05', 'faceveil/faceveil-face.jpg', 'FaceVeil Studio', ['FaceVeil Studio', 'FaceVeil Studio'], ['Batch face softening, depth video & subtitle erase', '本地批量人脸柔化、深度图视频与无痕擦字幕工作台']],
+  ['#projects?focus=04', 'prompt-dock/live-editor.jpg', 'Prompt Dock.app', ['Prompt Dock', 'Prompt Dock'], ['Material 3 macOS prompt hub · HUD, radial dial & edge shelf', 'Material 3 提示词工具 · 悬浮面板 / 手势转盘 / 边缘栏 / 管理台']],
+  ['#projects?focus=05', 'faceveil/faceveil-face.jpg', 'FaceVeil Studio', ['FaceVeil Studio', 'FaceVeil Studio'], ['Material 3 local video studio · face, depth & ProPainter erase', 'Material 3 视频工作台 · 人脸柔化 / 深度图视频 / ProPainter 擦字幕']],
 ];
 const shelfSites = [
   ['#case/web-0', 'site-cases/jewelry-about.webp', 'adornyu / jewelry', ['Jewelry', '首饰'], ['Editorial storytelling & warm hierarchy', '品牌叙事节奏与温暖色彩秩序']],
@@ -318,11 +318,11 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     let data;
     let guestbookMod;
     if (route.page === 'guestbook') {
-      guestbookMod = await import('./guestbook.js?v=4.8');
+      guestbookMod = await import('./guestbook.js?v=4.9');
     } else if (route.page !== 'home') {
       [views, data] = await Promise.all([
-        import('./views.js?v=4.8'),
-        filmView ? import('./films.js?v=4.8') : import('./data.js?v=4.8'),
+        import('./views.js?v=4.9'),
+        filmView ? import('./films.js?v=4.9') : import('./data.js?v=4.9'),
       ]);
     }
     if (version !== routeVersion) return;

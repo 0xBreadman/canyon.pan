@@ -381,7 +381,7 @@ main { min-width: 0; min-height: 100dvh; }
 }
 .image-button:is(:hover, :focus-visible)::after { opacity: 1; }
 .image-button:has(img[src*="prompt-dock/"]),
-.image-button:has(img[src*="faceveil/"]) { background: #111318; }
+.image-button:has(img[src*="faceveil/"]) { background: #eef2fa; }
 .project-shots img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
 .project-shots figure, .site-gallery figure { min-width: 0; }
 .project-shots figcaption, .site-gallery figcaption { color: var(--secondary); margin-top: 6px; font-size: 12px; }
