@@ -1,4 +1,4 @@
-import { toastie, doodles, chain, desk } from './doodles.js?v=5.4';
+import { toastie, doodles, chain, desk } from './doodles.js?v=5.5';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -13,7 +13,8 @@ const desktop = matchMedia('(min-width: 960px)');
 const email = 'py1844636897@foxmail.com';
 const github = 'https://github.com/0xBreadman';
 const linkedin = 'https://www.linkedin.com/in/%E8%B0%95-%E6%BD%98-9457b4424/';
-const resume = './assets/resume/Canyon-Pan-CV.pdf?v=5.4';
+const feishu = 'https://ocnl33werhxq.feishu.cn/wiki/GxyDwFQociugZnkuvFMcCeRlnse';
+const resume = './assets/resume/Canyon-Pan-CV.pdf?v=5.5';
 const portrait = './assets/profile/yu-pan-portrait.webp';
 const tr = (en, zh) => root.lang === 'en' ? en : zh;
 const asset = (file) => './assets/' + file;
@@ -24,6 +25,7 @@ const icons = {
   github: '<path d="M8 20v-3c-3 0-3-2-4-3m12 6v-3c0-1-.3-2-1-2 3-.4 5-1.5 5-5 0-1.3-.4-2.4-1.3-3.3.2-.8.2-1.9-.3-2.7-1.2 0-2.3.5-3 1a12 12 0 0 0-6.8 0c-.7-.5-1.8-1-3-1-.5.8-.5 1.9-.3 2.7C4.4 7.6 4 8.7 4 10c0 3.5 2 4.6 5 5-.7 0-1 1-1 2"/>',
   linkedin: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 11v5m4 0v-5m0 2a2 2 0 0 1 4 0v3M8 8h.01"/>',
   file: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Zm0 0v5h5M8 12h8m-8 4h6"/>',
+  feishu: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M8 7h8M8 11h6"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   moon: '<path d="M20.7 13.5A8.9 8.9 0 0 1 10.5 3.3 9 9 0 1 0 20.7 13.5Z"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -119,6 +121,7 @@ function utilities() {
     ${wechatButton(icon('chat') + tr('WeChat', '微信'))}
     ${external(github, icon('github') + 'GitHub')}
     ${external(linkedin, icon('linkedin') + 'LinkedIn')}
+    ${external(feishu, icon('feishu') + tr('Feishu CV', '飞书简历'))}
     ${pdf(icon('file') + tr('Résumé PDF', '简历 PDF'))}
     </div>`;
 }
@@ -146,7 +149,7 @@ function renderShell(active) {
   updateThemeButtons();
 }
 function actions(closing = false) {
-  return `<div class="actions">${emailLink(closing ? 'Email' : tr('Copy Email', '复制邮箱'))}${closing ? wechatButton(tr('WeChat', '微信')) : ''}${pdf(closing ? tr('Résumé', '简历') : tr('Résumé PDF', '简历 PDF'))}<a href="#guestbook">${tr('Guestbook', '留言板')}</a></div>`;
+  return `<div class="actions">${emailLink(closing ? 'Email' : tr('Copy Email', '复制邮箱'))}${closing ? wechatButton(tr('WeChat', '微信')) : ''}${pdf(closing ? tr('Résumé', '简历 PDF') : tr('Résumé PDF', '简历 PDF'))}${external(feishu, tr('Feishu CV', '飞书简历'))}<a href="#guestbook">${tr('Guestbook', '留言板')}</a></div>`;
 }
 function footer() {
   return `<footer class="page-footer"><span>© 2026 Canyon Pan</span><button type="button" data-top>${tr('Back to top', '回到顶部')}</button></footer>`;
@@ -320,11 +323,11 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     let data;
     let guestbookMod;
     if (route.page === 'guestbook') {
-      guestbookMod = await import('./guestbook.js?v=5.4');
+      guestbookMod = await import('./guestbook.js?v=5.5');
     } else if (route.page !== 'home') {
       [views, data] = await Promise.all([
-        import('./views.js?v=5.4'),
-        filmView ? import('./films.js?v=5.4') : import('./data.js?v=5.4'),
+        import('./views.js?v=5.5'),
+        filmView ? import('./films.js?v=5.5') : import('./data.js?v=5.5'),
       ]);
     }
     if (version !== routeVersion) return;
@@ -337,7 +340,7 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     });
     renderShell(route.page);
     main.dataset.view = route.view;
-    const layout = { tr, asset, portrait, linkedin, external, heading, actions, footer, qr, doodles };
+    const layout = { tr, asset, portrait, linkedin, feishu, external, heading, actions, footer, qr, doodles };
     if (guestbookMod) {
       viewObserver = guestbookMod.renderGuestbook(main, layout);
     } else if (!views) {

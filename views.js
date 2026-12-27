@@ -1,6 +1,6 @@
 // These renderers and their content are loaded only after a visitor leaves Home.
 export function renderView(main, route, data, layout, projectFilter) {
-  const { tr, asset, portrait, linkedin, external, heading, actions, footer, qr, doodles } = layout;
+  const { tr, asset, portrait, linkedin, feishu, external, heading, actions, footer, qr, doodles } = layout;
 
   function imageMarkup(file, label, width, height) {
     return `<img src="${asset(file)}" alt="${label}" ${width ? `width="${width}" height="${height}"` : ''} loading="lazy" decoding="async">`;
@@ -238,6 +238,7 @@ export function renderView(main, route, data, layout, projectFilter) {
         <p class="education">${tr('South China Normal University · Environmental Art / Visual Design', '华南师范大学 · 环境艺术 / 视觉设计')}</p>
         <div class="about-quick-links">
           <a href="#about/experience">${tr('Experience', '直接看工作经历')}</a>
+          ${external(feishu, tr('Feishu Doc CV', '飞书文档简历'))}
           <a href="#guestbook">${tr('Guestbook', '去留言板串门')}</a>
         </div></div>
       </section>
