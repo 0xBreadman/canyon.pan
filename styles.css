@@ -894,7 +894,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .filmstrip .print-track { animation: none; }
   .print-viewport { overflow-x: auto; }
   .print-set[aria-hidden], .pause-strip { display: none; }
-  .cursor-pet { display: none !important; }
 }
 
 /* --- Sidebar Footer Controls & Visitor Pill --- */
@@ -945,16 +944,6 @@ body:has(dialog[open]) { overflow: hidden; }
   background: var(--subtle); color: var(--secondary); font-size: 11.5px; font-weight: 600; cursor: pointer;
 }
 .now-foot button:hover { color: var(--ink); border-color: var(--strong-border); }
-
-/* --- oneko.js Classic Pixel Cat (MIT) --- */
-#oneko {
-  transform: scale(1.18);
-  transform-origin: center;
-  filter: drop-shadow(0 2px 3px rgba(20, 20, 19, .18));
-}
-@media (prefers-reduced-motion: reduce), (hover: none) {
-  #oneko { display: none !important; }
-}
 
 /* --- Prompt Dock Interactive Radial Gesture Sandbox --- */
 .pd-sandbox {

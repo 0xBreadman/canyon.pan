@@ -1,6 +1,6 @@
 // Interactive Material Design 3 Radial Gesture Sandbox for Prompt Dock (Project 04)
 // Hold the stage button (or hold ` key), glide toward any AI model slot, release to copy real prompt.
-import { playCue } from './companion.js?v=6.0';
+import { playCue } from './audio.js?v=6.1';
 
 const SANDBOX_SLOTS = [
   {

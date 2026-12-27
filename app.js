@@ -1,5 +1,5 @@
-import { toastie, doodles, chain, desk } from './doodles.js?v=6.0';
-import { initCompanion, cycleCompanionMode, getCompanionMode, toggleSound, isSoundOn, playCue } from './companion.js?v=6.0';
+import { toastie, doodles, chain, desk } from './doodles.js?v=6.1';
+import { toggleSound, isSoundOn, playCue } from './audio.js?v=6.1';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -30,7 +30,6 @@ const icons = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
   moon: '<path d="M20.7 13.5A8.9 8.9 0 0 1 10.5 3.3 9 9 0 1 0 20.7 13.5Z"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
-  pet: '<path d="M6 10 4.5 5l4.8 2.4a8.2 8.2 0 0 1 5.4 0L19.5 5 18 10a7 7 0 0 1 1.5 4.3c0 3.7-3.4 6.2-7.5 6.2s-7.5-2.5-7.5-6.2A7 7 0 0 1 6 10Z"/><circle cx="9.5" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="14.5" cy="14" r=".9" fill="currentColor" stroke="none"/>',
   soundOn: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/>',
   soundOff: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m21 9-6 6m0-6 6 6"/>',
 };
@@ -56,7 +55,7 @@ const aliases = {
 };
 const nowNotes = [
   ['Guangzhou · Tinkering with AI video replication tools & personal workflows', '广州 · 最近在折腾 AI 视频复刻工作流和顺手的桌面小工具'],
-  ['Just moved home to canyonpan.com—and adopted a tiny cursor-chasing studio cat', '刚把个人小站迁到 canyonpan.com，顺手在网页里养了只追鼠标的小猫'],
+  ['Just moved home to canyonpan.com—try the Prompt Dock gesture sandbox in Projects', '刚把个人小站迁到 canyonpan.com，项目页里还藏了个可试玩的 Prompt Dock 手势转盘'],
   ['Weekend mood: exhibitions, natural window light, and good community coffee', '周末计划：找家好喝的社区咖啡馆，逛展拍光影'],
   ['Drop into Today’s Lounge—every message resets cleanly at midnight (00:00 CST)', '欢迎去「今日聊天室」随便唠两句，每天北京时间零点自动清零'],
 ];
@@ -165,16 +164,6 @@ function updateThemeButtons() {
     button.title = themeLabel();
     button.setAttribute('aria-label', themeLabel());
   });
-  const petMode = getCompanionMode();
-  const petTitle = petMode === 'off'
-    ? tr('oneko.js cat: Off (click to summon)', 'oneko 像素猫：已关闭（点击召唤）')
-    : tr('oneko.js cat: On (click to hide)', 'oneko 像素猫：已开启（点击隐藏）');
-  document.querySelectorAll('[data-pet-toggle]').forEach((button) => {
-    button.innerHTML = icon('pet');
-    button.title = petTitle;
-    button.setAttribute('aria-label', petTitle);
-    button.classList.toggle('is-active', petMode !== 'off');
-  });
   const soundOn = isSoundOn();
   const soundTitle = soundOn ? tr('Micro-sounds: On', '轻交互音效：已开启') : tr('Micro-sounds: Off', '轻交互音效：已静音');
   document.querySelectorAll('[data-sound-toggle]').forEach((button) => {
@@ -186,10 +175,9 @@ function updateThemeButtons() {
 }
 function controls(compact = false) {
   const theme = '<button class="icon-button" type="button" data-theme-toggle></button>';
-  const pet = '<button class="icon-button pet-toggle-btn" type="button" data-pet-toggle></button>';
   const sound = '<button class="icon-button sound-toggle-btn" type="button" data-sound-toggle></button>';
   const language = `<button class="language-button" type="button" data-language lang="${tr('zh-CN', 'en')}" aria-label="${tr('Switch to Chinese', 'Switch to English')}">${tr('中文', 'EN')}</button>`;
-  return compact ? language + theme : theme + pet + sound + language;
+  return compact ? language + theme : theme + sound + language;
 }
 function renderShell(active) {
   document.querySelector('.skip-link').textContent = tr('Skip to content', '跳到正文');
@@ -399,11 +387,11 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     let data;
     let guestbookMod;
     if (route.page === 'guestbook') {
-      guestbookMod = await import('./guestbook.js?v=6.0');
+      guestbookMod = await import('./guestbook.js?v=6.1');
     } else if (route.page !== 'home') {
       [views, data] = await Promise.all([
-        import('./views.js?v=6.0'),
-        filmView ? import('./films.js?v=6.0') : import('./data.js?v=6.0'),
+        import('./views.js?v=6.1'),
+        filmView ? import('./films.js?v=6.1') : import('./data.js?v=6.1'),
       ]);
     }
     if (version !== routeVersion) return;
@@ -511,9 +499,6 @@ document.addEventListener('click', (event) => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     save('canyon-theme', root.dataset.theme);
     updateThemeButtons();
-  } else if (control.hasAttribute('data-pet-toggle')) {
-    cycleCompanionMode();
-    updateThemeButtons();
   } else if (control.hasAttribute('data-sound-toggle')) {
     toggleSound();
     updateThemeButtons();
@@ -567,6 +552,5 @@ document.addEventListener('click', (event) => {
 
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.addEventListener('hashchange', () => render());
-initCompanion();
 syncVisitCount();
 render();

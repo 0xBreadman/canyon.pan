@@ -1,5 +1,5 @@
 // Guestbook pinboard (persistent D1) + Daily Ephemeral Chatroom (resets 00:00 Beijing Time)
-import { playCue } from './companion.js?v=6.0';
+import { playCue } from './audio.js?v=6.1';
 
 const isCustomHost = typeof location !== 'undefined' && /(^|\.)canyonpan\.com$/i.test(location.hostname);
 export const GUESTBOOK_API = isCustomHost ? '' : 'https://canyonpan.com';
@@ -25,8 +25,8 @@ const TINTS = [
 ];
 
 const CHAT_AVATARS = ['🍞', '🐱', '🎬', '✨', '☕', '🎧'];
-const RANDOM_NICKS_ZH = ['路过的牛角包', '追鼠标的猫', '广州逛展人', '熬夜烤吐司', '胶片散步家', '喝冰美的路人'];
-const RANDOM_NICKS_EN = ['Wandering Croissant', 'Cursor Cat', 'Gallery Stroller', 'Night Toast', 'Film Walker', 'Iced Latte'];
+const RANDOM_NICKS_ZH = ['路过的牛角包', '午后冰美式', '广州逛展人', '熬夜烤吐司', '胶片散步家', '路过看片人'];
+const RANDOM_NICKS_EN = ['Wandering Croissant', 'Afternoon Espresso', 'Gallery Stroller', 'Night Toast', 'Film Walker', 'Film Buff'];
 
 const SEED_NOTES = [
   {
