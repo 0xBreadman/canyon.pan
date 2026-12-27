@@ -1,5 +1,5 @@
 // These renderers and their content are loaded only after a visitor leaves Home.
-import { renderRadialSandboxMarkup, mountRadialSandbox } from './radial-sandbox.js?v=5.7';
+import { renderRadialSandboxMarkup, mountRadialSandbox } from './radial-sandbox.js?v=5.8';
 
 export function renderView(main, route, data, layout, projectFilter) {
   const { tr, asset, portrait, linkedin, feishu, external, heading, actions, footer, qr, doodles } = layout;

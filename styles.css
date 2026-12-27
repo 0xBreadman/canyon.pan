@@ -944,62 +944,13 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .now-foot button:hover { color: var(--ink); border-color: var(--strong-border); }
 
-/* --- Original Studio Cat / Toast Cursor Companion --- */
-.cursor-pet {
-  position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none;
-  width: 40px; height: 38px; margin: -19px 0 0 -20px;
-  color: #141413; opacity: 0;
-  transition: opacity .25s ease;
-  will-change: transform;
+/* --- Procedural Canvas 2D Cursor Companion --- */
+.pet-canvas {
+  position: fixed; inset: 0; z-index: 90; pointer-events: none;
 }
-.cursor-pet.is-visible { opacity: 1; }
-:root[data-theme="dark"] .cursor-pet { color: #1b1a18; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .45)); }
-.pet-sprite { display: block; width: 100%; height: 100%; transform-origin: center; }
-.pet-sprite svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 3px 5px rgba(20, 20, 19, .14)); }
-.pet-face-sleep, .pet-face-dizzy { display: none; }
-.cursor-pet.is-sleep .pet-face-awake,
-.cursor-pet.is-blink .pet-face-awake,
-.cursor-pet.is-dizzy .pet-face-awake { display: none; }
-.cursor-pet.is-sleep .pet-face-sleep,
-.cursor-pet.is-blink .pet-face-sleep { display: block; }
-.cursor-pet.is-dizzy .pet-face-dizzy { display: block; }
-.cursor-pet.is-run .paw-l { animation: paw-a .22s ease-in-out infinite alternate; }
-.cursor-pet.is-run .paw-r { animation: paw-b .22s ease-in-out infinite alternate; }
-.cursor-pet.is-run .pet-body { animation: pet-bob .22s ease-in-out infinite alternate; }
-.pet-tail { transform-origin: 10px 25px; animation: tail-sway 2.4s ease-in-out infinite; }
-.cursor-pet.is-curious .pet-sprite svg { transform: translateY(-2px) scale(1.06); }
-@keyframes paw-a { from { transform: translateY(0); } to { transform: translateY(-2.4px) translateX(-1px); } }
-@keyframes paw-b { from { transform: translateY(-2.4px) translateX(1px); } to { transform: translateY(0); } }
-@keyframes pet-bob { from { transform: translateY(0); } to { transform: translateY(-1.8px); } }
-@keyframes tail-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(9deg); } }
-
-.pet-zzz {
-  position: absolute; top: -12px; right: -4px;
-  font-size: 10px; font-weight: 700; color: var(--accent);
-  opacity: 0; pointer-events: none;
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .pet-canvas { display: none !important; }
 }
-.cursor-pet.is-sleep .pet-zzz { animation: zzz-float 2s ease-in-out infinite; }
-@keyframes zzz-float {
-  0% { opacity: 0; transform: translate(0, 4px) scale(.85); }
-  45% { opacity: .9; }
-  100% { opacity: 0; transform: translate(5px, -10px) scale(1.08); }
-}
-.pet-bubble {
-  position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%) scale(.9);
-  padding: 2px 8px; border-radius: 99px; white-space: nowrap;
-  background: var(--surface); color: var(--ink); border: 1px solid var(--border);
-  box-shadow: 0 6px 14px -8px rgba(20, 20, 19, .26);
-  font-size: 10.5px; font-weight: 650; opacity: 0;
-  transition: opacity .18s ease, transform .18s ease;
-}
-.cursor-pet.has-bubble .pet-bubble { opacity: 1; transform: translateX(-50%) scale(1); }
-.pet-spark {
-  position: fixed; z-index: 89; pointer-events: none;
-  width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
-  border: 1.5px solid var(--accent);
-  animation: spark-pop .4s ease-out forwards;
-}
-@keyframes spark-pop { from { opacity: .75; transform: scale(.4); } to { opacity: 0; transform: scale(1.9); } }
 
 /* --- Prompt Dock Interactive Radial Gesture Sandbox --- */
 .pd-sandbox {
