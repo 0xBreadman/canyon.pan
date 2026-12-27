@@ -1,6 +1,6 @@
-// Set this to your deployed Cloudflare Worker URL (see guestbook-worker/README.md),
-// e.g. 'https://canyon-guestbook.<your-subdomain>.workers.dev'
-export const GUESTBOOK_API = 'https://canyon-guestbook.py1844636897.workers.dev';
+// Use same-origin API on canyonpan.com (Cloudflare Edge), fallback to https://canyonpan.com on GitHub Pages / localhost
+const isCustomHost = typeof location !== 'undefined' && /(^|\.)canyonpan\.com$/i.test(location.hostname);
+export const GUESTBOOK_API = isCustomHost ? '' : 'https://canyonpan.com';
 
 const LOCAL_STORAGE_KEY = 'canyon-guestbook-local-v1';
 

@@ -120,9 +120,12 @@ export function renderView(main, route, data, layout, projectFilter) {
     if (index === 2) return 'studio-thumbs/media-009.jpg';
     return `covers/canyon-film-${index}.webp`;
   };
+  const isCustomHost = typeof location !== 'undefined' && /(^|\.)canyonpan\.com$/i.test(location.hostname);
   const filmURL = (id, featured) => featured
     ? asset(`featured-films/${mediaFile(id)}.mp4`)
-    : `https://github.com/0xBreadman/canyon.pan/releases/download/media-v1/${mediaFile(id)}.mp4`;
+    : (isCustomHost
+        ? `/media/${mediaFile(id)}.mp4`
+        : `https://github.com/0xBreadman/canyon.pan/releases/download/media-v1/${mediaFile(id)}.mp4`);
   const escapeAttr = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
   function card(href, title, subtitle, image, variant = '') {

@@ -1,4 +1,4 @@
-import { toastie, doodles, chain, desk } from './doodles.js?v=5.5';
+import { toastie, doodles, chain, desk } from './doodles.js?v=5.6';
 const root = document.documentElement;
 const main = document.querySelector('main');
 const sidebar = document.querySelector('.sidebar');
@@ -14,7 +14,7 @@ const email = 'py1844636897@foxmail.com';
 const github = 'https://github.com/0xBreadman';
 const linkedin = 'https://www.linkedin.com/in/%E8%B0%95-%E6%BD%98-9457b4424/';
 const feishu = 'https://ocnl33werhxq.feishu.cn/wiki/GxyDwFQociugZnkuvFMcCeRlnse';
-const resume = './assets/resume/Canyon-Pan-CV.pdf?v=5.5';
+const resume = './assets/resume/Canyon-Pan-CV.pdf?v=5.6';
 const portrait = './assets/profile/yu-pan-portrait.webp';
 const tr = (en, zh) => root.lang === 'en' ? en : zh;
 const asset = (file) => './assets/' + file;
@@ -323,11 +323,11 @@ async function render({ preserveScroll = false, filterButton } = {}) {
     let data;
     let guestbookMod;
     if (route.page === 'guestbook') {
-      guestbookMod = await import('./guestbook.js?v=5.5');
+      guestbookMod = await import('./guestbook.js?v=5.6');
     } else if (route.page !== 'home') {
       [views, data] = await Promise.all([
-        import('./views.js?v=5.5'),
-        filmView ? import('./films.js?v=5.5') : import('./data.js?v=5.5'),
+        import('./views.js?v=5.6'),
+        filmView ? import('./films.js?v=5.6') : import('./data.js?v=5.6'),
       ]);
     }
     if (version !== routeVersion) return;

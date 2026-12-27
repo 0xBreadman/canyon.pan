@@ -5,3 +5,4 @@ assets/portfolio-web/
 .dev.vars
 guestbook-worker/.wrangler/
 guestbook-worker/node_modules/
+dist-site/
