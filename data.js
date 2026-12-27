@@ -4,24 +4,24 @@ export const projects = [
     category: "brand",
     company: ["Winsheng Technology · Content & AI growth system", "赢盛科技 · 内容增长与 AI 生产体系"],
     headline: ["Making content recordable, testable and scalable with AI.", "把品牌内容、投放测试与 AI 生产做成系统。"],
-    role: ["Content Lead · AI production workflow · Creative testing · Team coordination", "独立站内容负责 · AI 生产工作流 · 素材测试体系 · 跨团队协同"],
-    summary: ["Led content strategy, visual standards and AI-assisted production across two overseas wig independent sites—connecting paid media, social, influencer seeding and storefront assets into one measurable operating loop.", "负责两个海外假发独立站的广告、社媒、红人、AI 与站内内容统筹，把零散的单次素材交付升级为跨渠道、可追踪的内容增长系统。"],
+    role: ["Content Lead (4-person team) · 2 DTC brands full-channel · AI workflow & tooling", "内容负责人（带 4 人内容团队）· 2 品牌全渠道交付 · AI 内容与工具落地"],
+    summary: ["Leads a 4-person content team delivering full-channel creative for two overseas wig brands—spanning TikTok, Instagram, Facebook, YouTube, independent storefronts, and Meta paid media at a million-CNY ad spend scale. Took the team from 0 AI ads at the start of the year to $50K+ USD/month in AI ad spend, with AI winning-creative count reaching parity with human creators.", "带领 4 人内容团队负责 2 个海外假发品牌的全渠道内容交付（覆盖 TikTok、IG、FB、YouTube、独立站与 Meta 广告物料），承接百万级 CNY 广告消耗体量。主导团队从年初 0 AI 广告起步，推进至单月承接 $50K+ USD 级别 AI 广告消耗，且 AI 爆款产出数已持平真人红人线。"],
     bullets: [
-      ["Built structured video hook tests, creative asset libraries and Facebook paid-media workflows across two DTC sites.", "搭建视频结构测试、创意库与 Facebook 投放素材流转链路，持续迭代高转化结构。"],
-      ["Rolled out AI visual & video production SOPs plus work-order automation, lifting monthly AI creative output by 155% while hitting 5.04% peak CTR and 3.46 ROAS on AI ad samples.", "在团队内落地 AI 图生视频生产方法、工单自动化与审核标准，推动 AI 素材月产能提升 155%，AI 投放样本最高达成 CTR 5.04% / ROAS 3.46。"],
+      ["Full-channel content & testing system: unified visual standards, video hook testing, and creative libraries across two DTC brands—hitting 3.10% total CTR, 3.22% creator CTR, 500%+ influencer GMV growth, and 2.0+ stabilised ROI.", "全渠道内容与测试体系：统筹两座独立站及社媒、投放、红人内容交付，搭建视频结构测试与创意库体系，达成总 CTR 3.10%、红人视频 CTR 3.22%、红人 GMV 增长 500%+、ROI 稳定 2.0+。"],
+      ["0-to-1 AI ad production scale-up: built AI image-to-video SOPs, work-order automation, and quality guardrails—lifting monthly AI output by 155%, scaling AI ads to $50K+ USD/month spend (matching creator hit count), with peak samples at 5.04% CTR / 3.46 ROAS.", "AI 广告从 0 到放量闭环：落地 AI 图生视频生产 SOP、工单自动化与审核规范，推动 AI 月产能提升 155%、单月承接 $50K+ USD 消耗且爆款数持平红人线，样本最高达成 CTR 5.04% / ROAS 3.46。"],
     ],
     metrics: [
       [
-        ["3.10%", "3.10%"],
-        ["total CTR peak (3.22% creator track)", "总 CTR 峰值（红人线 3.22%）"],
+        ["4-Person Team", "4 人内容团队"],
+        ["2 brands · million-CNY ad spend", "2 品牌全渠道 · 百万级 CNY 消耗体量"],
       ],
       [
-        ["500%+", "500%+"],
-        ["influencer-video GMV growth", "红人视频 GMV 增长"],
+        ["$50K+ / mo", "$50K+ / 月"],
+        ["AI ad spend (0 to parity w/ creators)", "AI 广告从 0 放量 · 爆款持平红人线"],
       ],
       [
         ["5.04% · 3.46", "5.04% · 3.46"],
-        ["AI ad sample peak CTR / ROAS", "AI 广告样本峰值 CTR / ROAS"],
+        ["AI peak CTR / ROAS · +155% output", "AI 样本峰值 CTR / ROAS · 月产 +155%"],
       ],
     ],
   },
@@ -320,7 +320,7 @@ export const projects = [
 export const websites = [
   {
     title: ["Jewelry", "首饰"],
-    tag: ["Website Case", "网站案例"],
+    tag: ["Client Commission", "独立站定制私单"],
     headline: ["A place for small details.", "为细节留出位置。"],
     summary: ["Visual and content design for an accessories storefront—covering brand storytelling, product education hierarchy, warm palette rhythm and customer-help clarity.", "围绕首饰与配件独立站打造的视觉与内容体系，覆盖品牌故事叙事、产品教育层级、温暖色彩秩序与帮助中心结构。"],
     shots: [
@@ -346,7 +346,7 @@ export const websites = [
   },
   {
     title: ["Footwear", "球鞋"],
-    tag: ["Website Case", "网站案例"],
+    tag: ["Client Commission", "独立站定制私单"],
     headline: ["Curating a shelf with a point of view.", "用自己的观点，策划一整面鞋墙。"],
     summary: ["Storefront design for a curated footwear site—building bold display typography, homepage pacing, collection grids and responsive browsing rhythm.", "围绕精选球鞋独立站打造的页面体系，建立强表现力标题排版、首页浏览节奏、集合页栅格与响应体验。"],
     shots: [
@@ -372,7 +372,7 @@ export const websites = [
   },
   {
     title: ["Workspace", "桌搭"],
-    tag: ["Website Case", "网站案例"],
+    tag: ["Client Commission", "独立站定制私单"],
     headline: ["A system that leaves room to arrange.", "一个为自由组合留出空间的系统。"],
     summary: ["Restrained commerce experience for modular desk objects—connecting editorial storytelling with an interactive product configurator across desktop and mobile.", "为模块化桌面物件设计的克制商业界面，将编辑式品牌叙事与产品配置交互串联到桌面端和移动端。"],
     shots: [
@@ -408,9 +408,9 @@ export const experience = [
   {
     date: ["2025.10 — now", "2025.10 — 至今"],
     company: ["Winsheng Technology", "赢盛科技"],
-    role: ["Visual Planner / Independent Site Content Lead (AI Workflows & Tooling)", "视觉策划 / 独立站内容负责人（AI 内容与工具落地）"],
-    scope: ["Two wig brand sites · paid media · social & influencers · AI production · internal tools", "两个海外假发品牌独立站 · 投放 · 社媒与红人 · AI 内容生产 · 内部工具落地"],
-    detail: ["Leads content strategy, visual standards and AI-assisted production across two wig brand sites, paid ads, social channels and influencer seeding. Established work-order automation, testing SOPs and internal AI-built tools (Influencer Intelligence Radar & Shopify Ops Radar). Achieved 3.10% total CTR, 3.22% influencer-video CTR, 500%+ influencer GMV growth, 2.0+ stabilised ROI, +155% monthly AI creative output, and 5.04% CTR / 3.46 ROAS on peak AI ad samples.", "负责两个假发品牌独立站、信息流广告、社媒与红人体系的内容策略及视觉交付。搭建工单自动化、素材测试 SOP 与 AI 生产流，并结合 AI 编程自建红人情报雷达与 Shopify 经营预警台落地给团队日常使用；达成总 CTR 3.10%、红人视频 CTR 3.22%、红人 GMV 增长 500%+、ROI 稳定 2.0+，AI 月产能提升 155%，AI 投放样本最高 CTR 5.04% / ROAS 3.46。"],
+    role: ["Content Lead / Visual Planner (4-Person Team · AI Content & Tooling)", "内容负责人 / 视觉策划（带 4 人内容团队 · AI 内容与工具落地）"],
+    scope: ["4-person team · 2 brands (TikTok/IG/FB/YouTube/DTC/Meta Ads) · million-CNY ad spend · $50K+/mo AI ads", "带 4 人内容团队 · 2 品牌全渠道（TikTok / IG / FB / YouTube / 独立站 / Meta 广告）· 百万级 CNY 消耗 · AI 月消耗 $50K+"],
+    detail: ["Leads a 4-person content team delivering full-channel creative for two overseas wig brands across TikTok, Instagram, Facebook, YouTube, independent sites, and Meta paid media at a million-CNY ad spend scale. Built work-order automation, testing SOPs, and internal AI tools (Influencer Radar, Shopify Ops Radar, Prompt Dock, FaceVeil Studio); scaled AI ads from 0 to $50K+ USD/month with winning-hit count matching human creators, achieving 3.10% total CTR, 3.22% creator CTR, 500%+ influencer GMV growth, 2.0+ ROI, +155% monthly AI output, and 5.04% CTR / 3.46 ROAS peak AI samples.", "带领 4 人内容团队负责 2 个海外假发品牌全渠道内容交付（TikTok / IG / FB / YouTube / 独立站 / Meta 广告物料），承接百万级 CNY 广告消耗体量。主导团队从年初 0 AI 广告起步推进至单月 $50K+ USD AI 广告消耗、爆款数量持平真人红人线，并结合 AI 编程自建红人情报雷达、Shopify 经营预警台与复刻双工具；达成总 CTR 3.10%、红人视频 CTR 3.22%、红人 GMV 增长 500%+、ROI 稳定 2.0+，AI 月产能提升 155%，样本最高 CTR 5.04% / ROAS 3.46。"],
   },
   {
     date: ["2025.05 — 2025.09", "2025.05 — 2025.09"],

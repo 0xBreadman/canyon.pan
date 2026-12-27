@@ -34,6 +34,38 @@ export function renderView(main, route, data, layout, projectFilter) {
       projectFilter === 'all' ||
       (projectFilter === 'tools' ? project.category === 'ai-tools' : project.category === 'brand')
     );
+    const loopStages = [
+      ['01', '02', ['Discover', '情报发现'], ['Influencer Radar', '红人情报雷达'], ['6,000+ creators · 4 US search trends', '6,000+ 达人 · 美区 4 源搜索趋势']],
+      ['02', '05', ['Prep & Veil', '脱敏预处理'], ['FaceVeil Studio', 'FaceVeil Studio'], ['Batch capture · erase · veil · depth', '批量拉片 · 擦字幕 · 防侵权 · 深度图']],
+      ['03', '04', ['Recall Fast', '高速调用'], ['Prompt Dock', 'Prompt Dock'], ['80%+ fewer clicks · 3 trigger speeds', '一按一拖减 80%+ 动作 · 3 种交互']],
+      ['04', '01', ['Scale AI Ads', 'AI 广告放量'], ['4-Person Team', '4 人内容团队'], ['0 to $50K+/mo · parity w/ creators', '从 0 到月 $50K+ · 爆款持平红人线']],
+      ['05', '03', ['Protect Margin', '站内承接兜底'], ['Shopify Ops Radar', 'Shopify 经营预警台'], ['7 views · stockout & margin guard', '7 大视图 · 规格断码与毛利预警']],
+    ];
+    const loopHtml = `<section class="ai-loop" aria-label="${tr('AI content growth closed loop', 'AI 内容增长闭环总图')}">
+      <div class="ai-loop-head">
+        <div>
+          <span class="ai-loop-kicker hand">${tr('closed-loop architecture', 'AI 内容增长闭环总图')}</span>
+          <h2>${tr('How 4 self-built tools connect discovery, AI production, and storefront margin', '4 款自建工具如何串起「找爆款 · 复刻 · 放量 · 承接」完整闭环')}</h2>
+        </div>
+        <span class="ai-loop-hint">${tr('Click any stage to jump', '点击节点直达对应项目')}</span>
+      </div>
+      <ol class="ai-loop-grid">${loopStages.map(([step, targetFocus, stage, tool, desc]) => `
+        <li>
+          <a class="ai-loop-node${focus === targetFocus ? ' is-active' : ''}" href="#projects?focus=${targetFocus}">
+            <div class="ai-loop-top">
+              <span class="ai-loop-step">${step}</span>
+              <span class="ai-loop-stage">${tr(...stage)}</span>
+            </div>
+            <h3>${tr(...tool)}</h3>
+            <p>${tr(...desc)}</p>
+          </a>
+        </li>`).join('')}
+      </ol>
+      <div class="ai-loop-return">
+        <span class="ai-loop-dot" aria-hidden="true"></span>
+        <span>${tr('Closed feedback loop: Stage 05 storefront conversion & margin signals continuously feed back into Stage 01 creative discovery', '数据回流闭环：05 站内承接、库存与退货信号持续反哺 01 下一轮选题、脚本与复刻排期')}</span>
+      </div>
+    </section>`;
     main.innerHTML = `<div class="page">
       ${heading(
         tr('Projects & AI Systems', '项目与 AI 落地'),
@@ -44,6 +76,7 @@ export function renderView(main, route, data, layout, projectFilter) {
         tr('built & shipped', '亲手落地与实战'),
         'sparkle'
       )}
+      ${loopHtml}
       <div class="filters" aria-label="${tr('Filter projects', '筛选项目')}">${filters.map(([id, en, zh]) =>
         `<button type="button" data-filter="${id}" aria-pressed="${projectFilter === id}">${tr(en, zh)}</button>`).join('')}</div>
       <div class="project-list">${shown.map((project) => `<article id="project-${project.index}" class="project-card ${focus === project.index ? 'is-picked' : ''}" tabindex="-1">
