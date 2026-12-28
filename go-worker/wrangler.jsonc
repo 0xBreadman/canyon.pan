@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "canyon-go",
+  "main": "src/index.js",
+  "workers_dev": false,
+  "compatibility_date": "2026-12-27",
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+  "routes": [
+    { "pattern": "go.canyonpan.com", "custom_domain": true }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "canyon-guestbook-db",
+      "database_id": "93ec48d0-f05e-4593-b669-0ac3f92fe62c"
+    }
+  ]
+}
