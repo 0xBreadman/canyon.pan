@@ -8,7 +8,7 @@ const RATE_LIMIT_WINDOW_MINUTES = 10;
 const RATE_LIMIT_MAX_POSTS = 3;
 const CHAT_RATE_WINDOW_MINUTES = 2;
 const CHAT_RATE_MAX_POSTS = 10;
-const MEDIA_BASE = 'https://github.com/0xBreadman/canyon.pan/releases/download/media-v1/';
+const MEDIA_BASE = 'https://github.com/0xBreadman/canyonpan.com/releases/download/media-v1/';
 const PASSCODE_COOKIE = 'cp_access';
 
 function getBeijingDayInfo(now = new Date()) {
